@@ -1,0 +1,582 @@
+<main id="deck">
+
+<!-- ======================= PORTADA ======================= -->
+<section class="slide" data-id="portada" data-num="0" data-parte="0" data-layout="portada" data-escena="ambiente" data-min="0.5" data-title="Portada">
+  <div class="cover">
+    <div class="wordmark rv" id="cvWord">E<i>-</i>MOVE</div>
+    <h1 class="title rv" id="cvTitle">Gestionar el servicio de movilidad urbana</h1>
+    <p class="sub rv" id="cvSub">Análisis y propuesta de mejora</p>
+    <p class="course rv" id="cvCourse">Gestión de la Mejora de Procesos · TPI 2026 · UTN FRC</p>
+    <div class="team" id="team" aria-label="Integrantes del grupo"></div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Buenas. Vamos a presentar el TPI de Gestión de la Mejora de Procesos sobre E-MOVE, una startup tecnológica de micromovilidad eléctrica compartida. El proceso que elegimos para mejorar es «Gestionar el servicio de movilidad urbana»: el proceso core que va desde que un usuario habilitado pide un vehículo hasta que la unidad queda otra vez disponible en una zona habilitada. Primero mostramos la organización; después analizamos el proceso actual con los números del caso, y cerramos con la propuesta de mejora y qué queremos lograr. El mapa de fondo es ilustrativo: lo usamos para mostrar cómo opera el servicio. <span class="src">[A.1, B.5]</span></p>
+  </aside>
+</section>
+
+<!-- ======================= PARTE 1 ======================= -->
+<section class="slide" data-id="que-es" data-num="1" data-parte="1" data-layout="mapa" data-escena="zonas" data-min="1" data-title="¿Qué es E-MOVE?">
+  <div class="pane">
+    <div class="kicker rv"><b>Parte 1</b> · La organización</div>
+    <h2 class="h1 rv">Micromovilidad eléctrica compartida</h2>
+    <div class="stat-big rv" data-fuente="A.1 Flota · A.8"><span class="num" data-count="1200">1.200</span><span class="lbl">scooters<br>eléctricos</span></div>
+    <div class="stat-big b rv" data-fuente="A.1 Flota · A.8"><span class="num" data-count="350">350</span><span class="lbl">bicis<br>eléctricas</span></div>
+    <div class="stat-row rv">
+      <div data-fuente="A.1 Usuarios · A.8"><span class="num" data-count="38000" data-pre="+">+38.000</span><span class="lbl">usuarios registrados</span></div>
+      <div data-fuente="A.1 Uso · A.8"><span class="num" data-count="9500" data-pre="~">~9.500</span><span class="lbl">viajes por día</span></div>
+      <div data-fuente="A.1 Crecimiento · A.8"><span class="num" data-count="60" data-pre="+" data-suf=" %">+60 %</span><span class="lbl">usuarios activos, último año</span></div>
+    </div>
+    <div class="factline rv" data-fuente="A.1 · A.8">Startup · 3 años · 48 colaboradores · 3 depósitos</div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">E-MOVE es una startup tecnológica de tamaño mediano que ofrece un sistema compartido de scooters y bicicletas eléctricas a través de una plataforma digital. La flota tiene 1.200 scooters y 350 bicicletas eléctricas; hay más de 38.000 usuarios registrados que promedian unos 9.500 viajes diarios, y los usuarios activos crecieron un 60 % en el último año. Tiene tres años, 48 colaboradores directos, un centro de monitoreo digital en la sede y tres depósitos operativos. En el mapa aparecen las zonas donde ubicamos la operación: señalar las tres críticas —Centro, Nueva Córdoba y Ciudad Universitaria—, porque el municipio exige ahí el 85 % de disponibilidad. <span class="src">[A.1, A.8, A.5.3]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="como-funciona" data-num="2" data-parte="1" data-layout="mapa" data-escena="viaje" data-min="1" data-title="¿Cómo funciona?">
+  <div class="pane">
+    <h2 class="h1 rv">Un viaje, de punta a punta</h2>
+    <ol class="steps">
+      <li class="frag" data-f="1"><span class="dot"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-map-pin"/></svg></span><span>Localizar<small>en la app</small></span></li>
+      <li class="frag" data-f="2"><span class="dot"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-qr-code"/></svg></span><span>Desbloquear<small>con QR</small></span></li>
+      <li class="frag" data-f="3"><span class="dot"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-broadcast"/></svg></span><span>Viajar<small>telemetría IoT</small></span></li>
+      <li class="frag" data-f="4"><span class="dot"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-polygon"/></svg></span><span>Estacionar<small>en zona permitida</small></span></li>
+      <li class="frag" data-f="5"><span class="dot"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-credit-card"/></svg></span><span>Pagar</span></li>
+    </ol>
+    <div class="clients frag" data-f="5">
+      <span class="lbl">Clientes</span>
+      <span class="chip"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-user"/></svg>Usuarios individuales</span>
+      <span class="chip"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-buildings"/></svg>Empresas con convenio</span>
+      <span class="chip"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-bank"/></svg>Municipio</span>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">El servicio es autónomo: el usuario hace todo desde la app, sin intervención humana en el frente. Lo vemos paso a paso sobre el mapa, con un viaje de Nueva Córdoba a Ciudad Universitaria. <span class="src">[A.1, B.9.1]</span></p>
+    <p data-f="1">Primero, el usuario habilitado localiza en la aplicación una unidad disponible cerca. <span class="src">[A.6]</span></p>
+    <p data-f="2">La desbloquea con el código QR. Antes, el proceso valida la aptitud del vehículo y el medio de pago. <span class="src">[A.1, A.6]</span></p>
+    <p data-f="3">Durante el viaje, la unidad se monitorea por telemetría IoT. <span class="src">[A.6, B.1.4]</span></p>
+    <p data-f="4">Al terminar, tiene que estacionar en una zona permitida. <span class="src">[A.6, B.1.4]</span></p>
+    <p data-f="5">Y se cobra el viaje. E-MOVE tiene tres tipos de clientes: usuarios individuales, empresas con convenios corporativos que promueven la movilidad sustentable entre sus empleados, y el municipio, con el que mantiene acuerdos institucionales. <span class="src">[A.1, B.1, B.1.3]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="proposito" data-num="3" data-parte="1" data-layout="escenario" data-escena="fondo" data-min="1" data-title="Propósito y equipo">
+  <div class="stage">
+    <h2 class="h1 rv">Propósito y equipo</h2>
+    <div class="purpose">
+      <div class="col">
+        <div class="blk rv"><div class="lab">Misión</div><p>Movilidad compartida, accesible y ambientalmente responsable</p></div>
+        <div class="blk vision rv" data-fuente="A.2 Visión"><div class="lab">Visión</div><span class="yr">2028</span><p>La plataforma local de micromovilidad sustentable más confiable y escalable</p></div>
+        <div class="blk rv"><div class="lab">Valores</div>
+          <div class="vals">
+            <span class="chip"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-leaf"/></svg>Sustentabilidad con evidencia</span>
+            <span class="chip"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-user-focus"/></svg>Orientación al usuario</span>
+            <span class="chip"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-shield-check"/></svg>Seguridad operativa</span>
+            <span class="chip"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-lightbulb"/></svg>Innovación aplicada</span>
+            <span class="chip"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-arrows-clockwise"/></svg>Mejora continua</span>
+          </div>
+        </div>
+      </div>
+      <div class="col team48">
+        <div class="total rv" data-fuente="A.1 · B.1.1"><span class="num" data-count="48">48</span><span>colaboradores directos</span></div>
+        <div class="bar48 rv" data-fuente="B.1.1">
+          <div class="ops" style="flex:22">22</div><div style="flex:7">7</div><div style="flex:6">6</div><div style="flex:5">5</div><div style="flex:3">3</div><div style="flex:3">3</div><div style="flex:2">2</div>
+        </div>
+        <ul class="areas rv" data-fuente="B.1.1">
+          <li class="ops"><b>22</b>Operaciones, logística y mantenimiento</li>
+          <li><b>7</b>Tecnología e IT</li>
+          <li><b>6</b>Administración y Finanzas</li>
+          <li><b>5</b>Comercial y Alianzas</li>
+          <li><b>3</b>Dirección General</li>
+          <li><b>3</b>Compras</li>
+          <li><b>2</b>RR. HH.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">La misión completa: brindar soluciones de movilidad urbana compartida, accesibles y ambientalmente responsables, integrando tecnología, gestión operativa y servicio al usuario para reducir la dependencia del transporte individual motorizado. La visión apunta a 2028: ser la plataforma local de micromovilidad sustentable más confiable y escalable, reconocida por su disponibilidad, seguridad, eficiencia operativa y contribución verificable a la reducción de la huella de carbono. Remarcar «verificable» y el valor «sustentabilidad con evidencia»: vuelven en el análisis. De los 48 colaboradores, 22 están en Operaciones, logística y mantenimiento, el área más numerosa por el peso operativo del negocio. <span class="src">[A.2, B.1, B.1.1]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="mapa-procesos" data-num="4" data-parte="1" data-layout="escenario" data-escena="fondo" data-min="1" data-frags="1" data-title="Mapa de procesos">
+  <div class="stage">
+    <h2 class="h1 rv">Mapa de procesos</h2>
+    <div class="pmap" id="pmap4">
+      <div class="band est"><div class="bl">Estratégicos</div><div class="row">
+        <div class="proc"><span class="pid">PROC-01</span>Direccionar estrategia y expansión</div>
+        <div class="proc"><span class="pid">PROC-02</span>Gestionar alianzas y sostenibilidad</div>
+        <div class="proc"><span class="pid">PROC-03</span>Innovar en tecnología</div>
+        <div class="proc"><span class="pid">PROC-04</span>Gestionar la sostenibilidad</div>
+      </div></div>
+      <div class="band ese"><div class="bl">Esenciales</div><div class="row">
+        <div class="proc"><span class="pid">PROC-05</span>Gestionar la comercialización</div>
+        <div class="proc core"><span class="pid">PROC-06</span>Gestionar el servicio de movilidad urbana</div>
+      </div></div>
+      <div class="band sop"><div class="bl">Soporte</div><div class="row">
+        <div class="proc"><span class="pid">PROC-07</span>Gestionar la administración</div>
+        <div class="proc"><span class="pid">PROC-08</span>Gestionar los recursos financieros</div>
+        <div class="proc"><span class="pid">PROC-09</span>Gestionar las compras y el abastecimiento</div>
+        <div class="proc"><span class="pid">PROC-10</span>Gestionar la infraestructura IT y la ciberseguridad</div>
+        <div class="proc"><span class="pid">PROC-11</span>Gestionar el talento humano</div>
+      </div></div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Este es nuestro mapa de procesos: cuatro estratégicos, dos esenciales y cinco de soporte. Los esenciales forman la cadena de valor: Gestionar la comercialización capta y activa usuarios, y su resultado —un usuario habilitado o un cliente corporativo con convenio vigente— es la entrada del proceso de servicio. <span class="src">[B.3, A.6]</span></p>
+    <p data-f="1">Elegimos Gestionar el servicio de movilidad urbana, PROC-06. Su objetivo es transformar la necesidad de traslado de un usuario habilitado en un viaje disponible, seguro, monitoreado, correctamente finalizado y cobrado, asegurando además la disponibilidad territorial y técnica de la flota: redistribución, recarga, mantenimiento y resolución de incidentes. Es el que vamos a analizar en la Parte 2. <span class="src">[B.2 PROC-06, B.5]</span></p>
+  </aside>
+</section>
+
+<!-- ======================= PARTE 2 ======================= -->
+<section class="slide" data-id="proceso" data-num="5" data-parte="2" data-layout="mapa" data-escena="ciclo" data-min="0.75" data-title="El proceso elegido">
+  <div class="pane">
+    <div class="kicker rv"><b>Parte 2</b> · El proceso</div>
+    <h2 class="h1 rv" style="font-size:6.4rem">Gestionar el servicio de movilidad urbana</h2>
+    <svg class="cycle rv" id="cycle" viewBox="0 0 640 560" role="img" aria-label="Ciclo del proceso"></svg>
+    <div class="fromto rv" data-fuente="B.5">
+      <b>Desde</b><span>El usuario solicita un vehículo</span>
+      <b>Hasta</b><span>La unidad vuelve a una zona habilitada</span>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">El proceso arranca cuando un usuario habilitado necesita trasladarse y solicita en la app un monopatín o bicicleta disponible dentro de la zona de cobertura. Termina cuando el vehículo es redistribuido y puesto nuevamente en una zona habilitada, listo para un nuevo ciclo. En el medio: localización y desbloqueo, viaje monitoreado por telemetría, cierre con estacionamiento en zona permitida y cobro. Lo importante: el alcance incluye todo el ciclo de recuperación —retiro por logística, traslado al depósito, recarga, mantenimiento y redistribución—. En el mapa, una unidad hace el ciclo completo. <span class="src">[B.5, A.6]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="bpmn" data-num="6" data-parte="2" data-layout="escenario" data-escena="fondo" data-min="1.75" data-frags="5" data-title="BPMN: cómo funciona hoy">
+  <div class="stage">
+    <div class="bpmn-head rv"><h2 class="h1">BPMN: cómo funciona hoy</h2><div class="phase" id="phase6"></div></div>
+    <div class="bpmn-box rv" id="bpmn6"></div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Este es el BPMN del proceso actual, con cuatro carriles: Cliente, Responsable de alquiler automatizado, Colaborador y Supervisor de logística. Primera fase, validaciones antes del viaje: se localiza el vehículo y se verifica la batería; si no alcanza, se registra la necesidad de recarga, se envía a recarga y el viaje se cancela. Si alcanza, el cliente revisa daños visibles y puede reportarlos; se valida el medio de pago y se desbloquea. <span class="src">[B.12 T01–T09]</span></p>
+    <p data-f="1">Segunda fase: el viaje se monitorea, el cliente registra la finalización y se verifica que esté correctamente estacionado; si no, se le informa y se sigue facturando. <span class="src">[B.12 T10–T13]</span></p>
+    <p data-f="2">Tercera, el cobro. Si no es corporativo, se revisa si hay un reclamo: con reclamo, el cobro queda pendiente de revisión; si no, se cobra. Si es corporativo, el viaje va a la facturación mensual y se controla el cupo: el excedente se factura a tarifa individual. <span class="src">[B.12 T14–T20]</span></p>
+    <p data-f="3">Cuarta, recarga y reparación: si requiere recarga, el colaborador recarga y registra; si tiene daños registrados, repara y registra. <span class="src">[B.12 T21–T28]</span></p>
+    <p data-f="4">Quinta, redistribución: se generan los reportes de ocupación territorial, el supervisor los consulta y asigna rutas, y el colaborador consulta, redistribuye y registra. La unidad vuelve a figurar disponible. <span class="src">[B.12 T29–T35]</span></p>
+    <p data-f="5">En total: 35 tareas, 9 compuertas exclusivas y 4 eventos. Ahora marcamos dónde se rompe. <span class="src">[B.12]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="rompe" data-num="7" data-parte="2" data-layout="escenario" data-escena="fondo" data-min="1.5" data-frags="8" data-title="Dónde se rompe hoy">
+  <div class="stage">
+    <div class="bpmn-head rv"><h2 class="h1">Dónde se rompe hoy</h2><div class="phase" id="phase7"></div></div>
+    <div class="bpmn-box rv" id="bpmn7"></div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Sobre el mismo diagrama marcamos los siete puntos donde el proceso actual falla, cada uno con su evidencia del caso. <span class="src">[B.12, A.5, A.7]</span></p>
+    <p data-f="1">Uno: figura disponible, pero no anda. El técnico de taller cuenta que un scooter con la batería descargada o el motor fallando vuelve a la calle porque en la app sigue figurando «Disponible». Customer Success lo confirma: el usuario camina tres cuadras y no puede arrancar. El 22 % de los viajes que se intentan iniciar termina cancelado. <span class="src">[A.7.4, A.7.5, A.5.4]</span></p>
+    <p data-f="2">Dos: el soporte no tiene telemetría. La atención no está integrada con el estado real del vehículo y responde con mensajes automáticos poco resolutivos. Los reclamos de usuarios subieron un 35 %. <span class="src">[A.5.4, A.7.5]</span></p>
+    <p data-f="3">Tres: las recargas y reparaciones se anotan en un cuaderno del taller que al final del día se vuelca a un Excel. Y las camionetas traen todo mezclado. <span class="src">[A.7.4]</span></p>
+    <p data-f="4">Cuatro: el reporte de ocupación sale recién cada cuatro horas. El supervisor lo dice así: cuando el reporte muestra que la zona universitaria se quedó sin unidades a las 10:00, la necesidad ya pasó. <span class="src">[A.5.2, A.7.2]</span></p>
+    <p data-f="5">Cinco: las rutas se calculan «a ojo» y se avisan por teléfono, radio o WhatsApp. No hay ningún modelo que anticipe dónde van a hacer falta unidades. <span class="src">[A.7.2, A.7.3]</span></p>
+    <p data-f="6">Seis: la redistribución se hace en camionetas a diésel que recorren «muchísimos kilómetros en vacío». La logística absorbe el 35 % de los costos operativos. <span class="src">[A.7.3, A.5.4]</span></p>
+    <p data-f="7">Siete: la salida hacia el municipio. La huella de carbono se reporta en planillas Excel estimadas a mano, sin datos auditables. <span class="src">[A.7.1, B.6.2 OUT-01]</span></p>
+    <p data-f="8">Las siete fallas comparten un patrón: información que llega tarde, decisiones manuales y sistemas aislados. Eso es lo que vemos ahora en la calle. <span class="src">[A.5.2, A.6]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="hoy" data-num="8" data-parte="2" data-layout="mapa" data-escena="hoy" data-min="1.25" data-title="La flota está en el lugar equivocado">
+  <div class="pane">
+    <h2 class="h1 rv">La flota está en el lugar equivocado</h2>
+    <div class="hero rv" data-fuente="A.5.4 · A.3 OBJ-01"><span class="num">&lt; 60 %</span><span class="lbl">disponibilidad en zonas críticas, en hora pico</span></div>
+    <div class="mrow rv">
+      <div data-fuente="A.5.4 · A.7.5"><span class="num r">22 %</span><span class="lbl">viajes no concretados</span></div>
+      <div data-fuente="A.5.2 · A.7.2"><span class="num a">4 h</span><span class="lbl">entre reportes de ocupación</span></div>
+      <div data-fuente="A.5.4"><span class="num a">35 %</span><span class="lbl">de los costos: logística</span></div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Esto pasa en la calle. Como las cuadrillas deciden sobre reportes cada cuatro horas, llegan tarde a los picos: en hora pico la disponibilidad en zonas críticas cae por debajo del 60 %, mientras en los barrios residenciales se acumulan unidades ociosas. El 22 % de los viajes iniciados no se concreta, por falta de vehículo o batería. El chofer cuenta que dan vueltas a ciegas, que muchas veces los scooters ya fueron tomados cuando llegan, y que la gente los critica en redes por andar en camionetas a combustión. Y la logística se lleva el 35 % de los costos operativos. <span class="src">[A.5.4, A.7.2, A.7.3, A.7.5]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="objetivos-1" data-num="9" data-parte="2" data-layout="escenario" data-escena="fondo" data-min="0.75" data-title="Qué queremos lograr (1/2)">
+  <div class="stage">
+    <h2 class="h1 rv">Qué queremos lograr: servicio y cliente</h2>
+    <div class="goals">
+      <div class="goal rv" data-fuente="A.3 OBJ-01">
+        <div class="gl">Disponibilidad en zonas críticas<small>en hora pico</small></div>
+        <div class="track" data-max="100" data-h="60" data-ht="&lt; 60 %" data-m="85" data-mt="≥ 85 %"></div>
+        <div class="plazo">8<small>MESES</small></div>
+      </div>
+      <div class="goal rv" data-fuente="A.3 OBJ-04">
+        <div class="gl">Viajes iniciados no concretados</div>
+        <div class="track" data-max="100" data-h="22" data-ht="22 %" data-m="2" data-mt="&lt; 2 %"></div>
+        <div class="plazo">6<small>MESES</small></div>
+      </div>
+      <div class="goal rv" data-fuente="A.3 OBJ-03.1 · A.5.4">
+        <div class="gl">Calificación de la app</div>
+        <div class="track" data-max="5" data-h="3.8" data-ht="3,8" data-m="4.5" data-mt="&gt; 4,5" data-p="4.6" data-pt="antes: 4,6"></div>
+        <div class="plazo">8<small>MESES</small></div>
+      </div>
+      <div class="goal rv" data-fuente="A.3 OBJ-03.2 · A.5.4">
+        <div class="gl">Retención mensual</div>
+        <div class="track" data-max="100" data-h="67" data-ht="67 %" data-m="80" data-mt="80 %" data-p="82" data-pt="antes: 82 %"></div>
+        <div class="plazo">8<small>MESES</small></div>
+      </div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Planteamos la mejora como qué queremos lograr, con las metas que fijó la dirección. Disponibilidad mínima en zonas críticas en hora pico: de menos del 60 % a 85 % como mínimo, en 8 meses. Viajes iniciados no concretados: del 22 % a menos del 2 %, en 6 meses; el caso lo plantea para apalancar la satisfacción del cliente. Calificación de la app: de 3,8 a más de 4,5, en 8 meses; antes era 4,6. Retención mensual: de 67 % a 80 %, en 8 meses; antes era 82 %. <span class="src">[A.3 OBJ-01, OBJ-04, OBJ-03.1, OBJ-03.2; A.5.4]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="objetivos-2" data-num="10" data-parte="2" data-layout="escenario" data-escena="fondo" data-min="0.75" data-title="Qué queremos lograr (2/2)">
+  <div class="stage">
+    <h2 class="h1 rv">Qué queremos lograr: eficiencia y licencia</h2>
+    <div class="goals">
+      <div class="goal rv" data-fuente="A.3 OBJ-02">
+        <div class="gl">Costo logístico<small>sobre el gasto operativo</small></div>
+        <div class="track" data-max="100" data-h="35" data-ht="35 %" data-m="20" data-mt="&lt; 20 %"></div>
+        <div class="plazo">12<small>MESES</small></div>
+      </div>
+      <div class="goal rv" data-fuente="A.3 OBJ-05.1">
+        <div class="gl">Huella de carbono logística<small>t CO2e por viaje</small></div>
+        <div class="track single"><span class="num meta">−25 %</span></div>
+        <div class="plazo">8<small>MESES</small></div>
+      </div>
+      <div class="goal rv" data-fuente="A.3 OBJ-05.2">
+        <div class="gl">Reclamos vecinales<small>por obstrucción</small></div>
+        <div class="track single"><span class="num meta">−50 %</span></div>
+        <div class="plazo">8<small>MESES</small></div>
+      </div>
+      <div class="goal rv" data-fuente="A.3 OBJ-05 · A.5.3">
+        <div class="gl">Licencia municipal</div>
+        <div class="track single"><span class="num hoy" style="font-size:6rem">vence en 8 meses</span></div>
+        <div class="plazo meta" style="font-size:3.6rem">Renovarla</div>
+      </div>
+    </div>
+    <div class="timeline rv" data-fuente="A.3">
+      <div class="ax"></div>
+      <div class="ms" style="left:4%"><b>Hoy</b><i style="background:var(--red);box-shadow:0 0 0 .2rem var(--red)"></i><span></span></div>
+      <div class="ms" style="left:42%"><b>6 meses</b><i></i><span>viajes no concretados</span></div>
+      <div class="ms" style="left:62%"><b>8 meses</b><i></i><span>disponibilidad · cliente · huella · reclamos · licencia</span></div>
+      <div class="ms" style="left:93%"><b>12 meses</b><i></i><span>costo logístico</span></div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">En eficiencia: bajar el peso de los costos logísticos de redistribución del 35 % a menos del 20 % del gasto operativo total, en 12 meses. Y lo más urgente: la licencia municipal vence en 8 meses. Para renovarla, la compañía se comprometió a demostrar una reducción del 25 % de la huella de carbono de la logística de distribución, medida en toneladas de CO2e por viaje, y a bajar un 50 % los reclamos vecinales por obstrucción de la vía pública. Abajo, los tres hitos: 6, 8 y 12 meses. <span class="src">[A.3 OBJ-02, OBJ-05, OBJ-05.1, OBJ-05.2; A.5.3]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="stakeholders" data-num="11" data-parte="2" data-layout="escenario" data-escena="fondo" data-min="1" data-frags="7" data-title="¿A quién le importa este proceso?">
+  <div class="stage">
+    <h2 class="h1 rv" style="margin-bottom:1.6rem">¿A quién le importa este proceso?</h2>
+    <div class="radial rv" id="radial">
+      <svg class="links" id="radialLinks" aria-hidden="true"></svg>
+      <div class="core">Gestionar el servicio de movilidad urbana</div>
+      <div class="stk" data-k="1" data-fuente="B.8 STK-01"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-users-three"/></svg>Usuarios</h4><p class="e"><b>Espera</b>viaje seguro, rápido y sin fricciones</p><p class="o"><b>Hoy</b>unidades sin batería o con fallas no reportadas</p></div>
+      <div class="stk" data-k="2" data-fuente="B.8 STK-02"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-bank"/></svg>Municipio / Autoridad de Tránsito</h4><p class="e"><b>Espera</b>evidencia auditable y 85 % de disponibilidad</p><p class="o"><b>Hoy</b>camionetas diésel, sin automatización predictiva</p></div>
+      <div class="stk" data-k="3" data-fuente="B.8 STK-03"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-wrench"/></svg>Logística y técnicos de taller</h4><p class="e"><b>Espera</b>trabajo organizado, sin viajes en vacío</p><p class="o"><b>Hoy</b>rutas «a ojo», unidades sin diagnóstico previo</p></div>
+      <div class="stk" data-k="4" data-fuente="B.8 STK-04"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-chart-line-up"/></svg>Dirección / Inversores</h4><p class="e"><b>Espera</b>crecimiento sostenible, logística &lt; 20 %</p><p class="o"><b>Hoy</b>procesos manuales y sistemas aislados</p></div>
+      <div class="stk" data-k="5" data-fuente="B.8 STK-05"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-house-line"/></svg>Vecinos / comunidad</h4><p class="e"><b>Espera</b>veredas transitables, menos contaminación</p><p class="o"><b>Hoy</b>scooters abandonados y camionetas diésel</p></div>
+      <div class="stk" data-k="6" data-fuente="B.8 STK-06"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-handshake"/></svg>Área comercial y alianzas</h4><p class="e"><b>Espera</b>servicio confiable que respalde la venta</p><p class="o"><b>Hoy</b>unidades sin batería en la calle</p></div>
+      <div class="stk" data-k="7" data-fuente="B.8 STK-07"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-coins"/></svg>Administración y finanzas</h4><p class="e"><b>Espera</b>trazabilidad de ingresos, logística &lt; 20 %</p><p class="o"><b>Hoy</b>sistemas aislados y rutas manuales</p></div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Identificamos siete grupos de interés, con análisis bidireccional: qué esperan del proceso y qué obstáculo tienen hoy. Los riesgos van en las notas de cada uno. <span class="src">[B.8]</span></p>
+    <p data-f="1">Usuarios: esperan una experiencia segura, rápida y sin fricciones, y una app resolutiva. Hoy encuentran unidades sin batería o con fallas no reportadas. Riesgo: alta tasa de viajes cancelados, el 22 %, caída de la calificación y abandono del servicio. <span class="src">[B.8 STK-01]</span></p>
+    <p data-f="2">Municipio: espera evidencia técnica y auditable de sustentabilidad, el 85 % de disponibilidad y cero unidades abandonadas en veredas. Hoy ve redistribución en camionetas diésel y ninguna automatización predictiva. Riesgo: no renovar la licencia en el límite de 8 meses. <span class="src">[B.8 STK-02]</span></p>
+    <p data-f="3">Logística y taller: esperan condiciones organizadas, sin viajes en vacío. Hoy las tareas dependen de cálculos «a ojo» del supervisor y no hay diagnóstico previo de las unidades. Riesgo: desgaste del personal y vehículos averiados que vuelven a la calle. <span class="src">[B.8 STK-03]</span></p>
+    <p data-f="4">Dirección e inversores: esperan crecimiento sostenible, logística por debajo del 20 % y defender la posición frente al competidor internacional. Hoy: procesos manuales y sistemas aislados. Riesgo: perder la concesión y fuga de usuarios hacia la competencia con IA. <span class="src">[B.8 STK-04]</span></p>
+    <p data-f="5">Vecinos: esperan veredas transitables y menos congestión y contaminación. Hoy: scooters abandonados y camionetas diésel. Riesgo: más quejas en redes y daño a la marca, la «falsa propuesta verde». <span class="src">[B.8 STK-05]</span></p>
+    <p data-f="6">Área comercial: espera un servicio confiable, con el 85 % de disponibilidad, que respalde la promesa de venta. Hoy: unidades sin batería en la calle. Riesgo: perder usuarios —la retención ya cayó del 82 % al 67 %— y convenios corporativos. <span class="src">[B.8 STK-06]</span></p>
+    <p data-f="7">Administración y finanzas: espera trazabilidad total de los ingresos por viaje y logística por debajo del 20 %. Hoy: sistemas aislados que complican la conciliación y rutas manuales que disparan el combustible. Riesgo: desbordes presupuestarios; la logística ya absorbe el 35 %. <span class="src">[B.8 STK-07]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="foda-1" data-num="12" data-parte="2" data-layout="escenario" data-escena="fondo" data-min="0.75" data-title="FODA (1/2)">
+  <div class="stage">
+    <h2 class="h1 rv">FODA: fortalezas y oportunidades</h2>
+    <div class="foda">
+      <div class="quad F rv"><h3><span class="L">F</span>Fortalezas</h3><ul>
+        <li><span class="id">F1</span><span>Base tecnológica integrada: app, GPS, IoT, pagos</span></li>
+        <li data-fuente="B.9.1 F2"><span class="id">F2</span><span>Escala: 1.200 scooters + 350 bicis, 3 depósitos</span></li>
+        <li><span class="id">F3</span><span>Telemetría IoT en tiempo real</span></li>
+        <li><span class="id">F4</span><span>Vínculo vigente con el municipio</span></li>
+        <li data-fuente="B.9.1 F5"><span class="id">F5</span><span>38.000 usuarios, +60 % anual</span></li>
+      </ul></div>
+      <div class="quad O rv"><h3><span class="L">O</span>Oportunidades</h3><ul>
+        <li><span class="id">O1</span><span>IA predictiva para gestión de flotas</span></li>
+        <li><span class="id">O2</span><span>Consumo compartido y conciencia ambiental</span></li>
+        <li><span class="id">O3</span><span>Trazabilidad ambiental como diferencial</span></li>
+        <li><span class="id">O4</span><span>Ordenar el espacio público: centros en zonas críticas</span></li>
+      </ul></div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">El FODA es del proceso. Fortalezas: una infraestructura tecnológica de base ya integrada —app, geolocalización, telemetría IoT y pasarela de pagos—; escala, con 1.200 scooters, 350 bicicletas y 3 depósitos; telemetría en tiempo real, hoy subutilizada; un vínculo vigente con el municipio, con un área que conoce las condiciones de renovación; y 38.000 usuarios con un crecimiento del 60 % anual. Oportunidades: la tendencia hacia modelos predictivos e IA en flotas —el competidor ya la aplica—, el auge del consumo compartido, convertir la trazabilidad ambiental exigida en ventaja, y el interés del municipio, universidades y empresas en ordenar el espacio público. <span class="src">[B.9.1, B.9.2]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="foda-2" data-num="13" data-parte="2" data-layout="escenario" data-escena="fondo" data-min="0.75" data-title="FODA (2/2)">
+  <div class="stage">
+    <h2 class="h1 rv">FODA: debilidades y amenazas</h2>
+    <div class="foda">
+      <div class="quad D rv"><h3><span class="L">D</span>Debilidades</h3><ul>
+        <li><span class="id">D1</span><span>Logística a combustión: contrasentido ambiental</span></li>
+        <li><span class="id">D2</span><span>Sistemas aislados: monitoreo, taller, reclamos</span></li>
+        <li data-fuente="B.9.3 D3 · resultados"><span class="id">D3</span><span>Redistribución reactiva, reportes cada 4 h<span class="ev">&lt; 60 % de disponibilidad en zonas críticas</span></span></li>
+        <li data-fuente="B.9.3 D4 · resultados"><span class="id">D4</span><span>Sin batería, figuran «disponibles»<span class="ev">22 % de viajes no concretados</span></span></li>
+        <li><span class="id">D5</span><span>Huella en Excel, sin datos auditables</span></li>
+      </ul></div>
+      <div class="quad A rv"><h3><span class="L">A</span>Amenazas</h3><ul>
+        <li><span class="id">A1</span><span>Competidor internacional con IA predictiva</span></li>
+        <li data-fuente="B.9.4 A2"><span class="id">A2</span><span>Licencia vence en 8 meses</span></li>
+        <li><span class="id">A3</span><span>Presión regulatoria: sostenibilidad y espacio público</span></li>
+        <li><span class="id">A4</span><span>Denuncias por veredas obstruidas</span></li>
+        <li><span class="id">A5</span><span>Cambiar de servicio no cuesta nada</span></li>
+      </ul></div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Debilidades: la recuperación de flota con camionetas a combustión es un contrasentido con la visión verde; monitoreo, mantenimiento y reclamos están en plataformas aisladas; la redistribución es reactiva, sobre reportes cada 4 horas, y no sostiene el 85 % —hoy hay menos del 60 %—; unidades descargadas siguen figurando disponibles, lo que explica el 22 % de viajes no concretados; y la huella se reporta en Excel, sin datos auditables. Amenazas: un competidor internacional que ya ofrece disponibilidad predictiva con IA, la licencia que vence en 8 meses, la presión regulatoria, las denuncias por veredas obstruidas y que para el usuario cambiar de servicio no cuesta nada. <span class="src">[B.9.3, B.9.4]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="came" data-num="14" data-parte="2" data-layout="escenario" data-escena="fondo" data-min="1" data-title="CAME: estrategias">
+  <div class="stage">
+    <h2 class="h1 rv" style="margin-bottom:1.6rem">CAME: estrategias</h2>
+    <div class="came" id="came14">
+      <div class="cq FO frag" data-f="1"><h3><span class="x">FO</span>Ofensiva <small>Explotar</small></h3>
+        <div class="strat"><span class="sid">FO-1</span><div><div class="st">Analítica predictiva con IA sobre la telemetría actual</div><div class="cross"><span class="fx F">Plataforma y telemetría IoT</span><span class="by">×</span><span class="fx O">Modelos predictivos e IA</span></div></div></div>
+        <div class="strat"><span class="sid">FO-2</span><div><div class="st">CO₂ evitado como indicador oficial y verificable</div><div class="cross"><span class="fx F">Telemetría + vínculo municipal</span><span class="by">×</span><span class="fx O">Trazabilidad ambiental</span></div></div></div>
+      </div>
+      <div class="cq FA frag" data-f="2"><h3><span class="x">FA</span>Defensiva <small>Mantener</small></h3>
+        <div class="strat"><span class="sid">FA-1</span><div><div class="st">Saturación logística preventiva en zonas críticas</div><div class="cross"><span class="fx F">Escala de la flota</span><span class="by">×</span><span class="fx A">Competidor con IA + licencia</span></div></div></div>
+        <div class="strat"><span class="sid">FA-2</span><div><div class="st">Transparencia (CO₂ evitado, km) y referidos</div><div class="cross"><span class="fx F">Usuarios + plataforma</span><span class="by">×</span><span class="fx A">Redes sociales + cambio fácil</span></div></div></div>
+      </div>
+      <div class="cq DO frag" data-f="3"><h3><span class="x">DO</span>Reorientación <small>Corregir</small></h3>
+        <div class="strat"><span class="sid">DO-1</span><div><div class="st">Camionetas eléctricas y ruteo dinámico</div><div class="cross"><span class="fx D">Combustión + redistribución a ciegas</span><span class="by">×</span><span class="fx O">Trazabilidad ambiental</span></div></div></div>
+        <div class="strat"><span class="sid">DO-2</span><div><div class="st">Centros fijos de recarga y redistribución</div><div class="cross"><span class="fx D">Combustión + redistribución a ciegas</span><span class="by">×</span><span class="fx O">Ordenar el espacio público</span></div></div></div>
+      </div>
+      <div class="cq DA frag" data-f="4"><h3><span class="x">DA</span>Supervivencia <small>Afrontar</small></h3>
+        <div class="strat"><span class="sid">DA-1</span><div><div class="st">Integrar taller y app: bloqueo automático de unidades no aptas</div><div class="cross"><span class="fx D">Sistemas aislados + falsas disponibles</span><span class="by">×</span><span class="fx A">Competidor con IA</span></div></div></div>
+        <div class="strat"><span class="sid">DA-2</span><div><div class="st">Operativos de retiro y QR para reportes vecinales</div><div class="cross"><span class="fx D">Redistribución reactiva + combustión</span><span class="by">×</span><span class="fx A">Denuncias + licencia</span></div></div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Cruzamos los factores internos y externos en la matriz CAME. Cada estrategia muestra qué factores combina. <span class="src">[B.10.1]</span></p>
+    <p data-f="1">Ofensivas, para explotar: un motor de analítica predictiva con IA sobre los datos de telemetría que ya genera la plataforma, para anticipar la demanda; y medir con la telemetría el CO₂ que evitan los viajes para ofrecerlo al municipio como indicador ambiental oficial y verificable. <span class="src">[B.10.2 FO-1, FO-2]</span></p>
+    <p data-f="2">Defensivas, para mantener: un plan de saturación logística preventiva en zonas críticas usando la capacidad máxima de la flota, 1.550 unidades, para asegurar el 85 %; y una campaña de transparencia con CO₂ evitado y km recorridos, más un programa de referidos. <span class="src">[B.10.2 FA-1, FA-2]</span></p>
+    <p data-f="3">Reorientación, para corregir: reemplazar progresivamente las camionetas a combustión por eléctricas con un software de ruteo dinámico, y convertir los centros en puntos fijos de recarga y redistribución. <span class="src">[B.10.2 DO-1, DO-2]</span></p>
+    <p data-f="4">Supervivencia, para afrontar: integrar de forma urgente el taller con la app para bloquear automáticamente las unidades averiadas o sin batería, y hacer operativos periódicos de retiro con un QR en cada unidad para que los vecinos reporten. <span class="src">[B.10.2 DA-1, DA-2]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="estrategia" data-num="15" data-parte="2" data-layout="escenario" data-escena="fondo" data-min="0.5" data-frags="1" data-title="De la estrategia a la mejora">
+  <div class="stage">
+    <h2 class="h1 rv" style="margin-bottom:2rem">De la estrategia a la mejora</h2>
+    <div class="came pick rv" id="came15" style="flex:0 0 auto;grid-template-rows:20rem 20rem">
+      <div class="cq FO"><h3><span class="x">FO</span>Explotar</h3><div class="st" style="font-size:3.6rem;line-height:1.15">Analítica predictiva · CO₂ verificable</div></div>
+      <div class="cq FA"><h3><span class="x">FA</span>Mantener</h3><span class="tag-comp">Complementaria</span></div>
+      <div class="cq DO"><h3><span class="x">DO</span>Corregir</h3><span class="tag-comp">Complementaria</span></div>
+      <div class="cq DA"><h3><span class="x">DA</span>Afrontar</h3><div class="st" style="font-size:3.6rem;line-height:1.15">Integrar taller y app · operativos de retiro</div></div>
+    </div>
+    <div class="shift frag" data-f="1" data-fuente="B.11.2">
+      <div class="from">reactiva, manual y fragmentada</div><div class="arr">→</div><div class="to">integrada, preventiva y basada en datos en tiempo real</div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Nuestra propuesta responde a las estrategias DA y FO. Parte de una estrategia de tipo DA: corregir la gestión logística reactiva y la fragmentación de la información —reportes cada 4 horas, decisiones manuales y sistemas aislados— para afrontar la presión regulatoria, la renovación de la licencia y el competidor internacional. Y aprovecha lo ofensivo: la telemetría y la analítica predictiva. Las estrategias DO y FA quedan como propuestas complementarias. <span class="src">[B.11.1, B.11.3]</span></p>
+    <p data-f="1">El cambio, en una frase: pasar de una operación reactiva, manual y fragmentada a una gestión integrada, preventiva y basada en datos en tiempo real. <span class="src">[B.11.2]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="siofs" data-num="16" data-parte="2" data-layout="mapa" data-escena="objetivo" data-min="1.25" data-title="Propuesta de valor: SIOFS">
+  <div class="pane">
+    <h2 class="h1 rv" style="margin-bottom:2.4rem">SIOFS</h2>
+    <p class="siofs-name rv">Sistema Integrado de Orquestación Inteligente de Flota y Servicio</p>
+    <div class="kinds rv"><span class="chip">Automatizar</span><span class="chip">Digitalizar</span><span class="chip">Integrar</span><span class="chip">Simplificar</span></div>
+    <ul class="wins">
+      <li class="rv" data-fuente="B.11.2 M05"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-battery-warning"/></svg><div>Ninguna unidad no apta figura disponible<small>M05 <em>→ 22 %</em></small></div></li>
+      <li class="rv" data-fuente="B.11.2 M02"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-chart-line-up"/></svg><div>Faltantes anticipados por zona<small>M02 <em>→ ≥ 85 %</em></small></div></li>
+      <li class="rv"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-path"/></svg><div>Rutas priorizadas, sin vueltas en vacío<small>M03/M04 <em>→ costo y huella</em></small></div></li>
+      <li class="rv"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-polygon"/></svg><div>Cierre en zona permitida<small>M07 <em>→ obstrucción</em></small></div></li>
+      <li class="rv"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-seal-check"/></svg><div>Indicadores auditables al municipio<small>M11/M12 <em>→ licencia</em></small></div></li>
+      <li class="rv"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-headset"/></svg><div>Soporte con telemetría real<small><em>→ reclamos</em></small></div></li>
+    </ul>
+  </div>
+  <aside class="nota">
+    <p data-f="0">La propuesta es el SIOFS, un Sistema Integrado de Orquestación Inteligente de Flota y Servicio. Es una propuesta: no está implementada. Lo importante no es el sistema sino qué mejora. Ninguna unidad con batería insuficiente o falla aparece disponible: ataca la causa raíz del 22 %. Se anticipan los faltantes por zona y franja horaria: apunta al 85 %. La redistribución sale con prioridades y rutas optimizadas: menos kilómetros en vacío, menos costo y huella. Los viajes cierran con validación de zona permitida. Los indicadores van al municipio por un canal de datos acordado. Y el soporte resuelve con la telemetría real del vehículo. En el mapa, el escenario objetivo. <span class="src">[B.11.2]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="procesos" data-num="17" data-parte="2" data-layout="escenario" data-escena="fondo" data-min="0.75" data-frags="7" data-title="Procesos involucrados">
+  <div class="stage">
+    <h2 class="h1 rv" style="margin-bottom:2rem">Procesos involucrados</h2>
+    <div class="pmap inv rv" id="pmap17">
+      <div class="band est on"><div class="bl">Estratégicos</div><div class="row">
+        <div class="proc ind" data-f="7"><span class="pid">PROC-01</span>Direccionar estrategia y expansión<span class="chg">Decide con datos en tiempo real</span></div>
+        <div class="proc dir" data-f="5"><span class="pid">PROC-02</span>Gestionar alianzas y sostenibilidad<span class="chg">Reporta con evidencia trazable</span></div>
+        <div class="proc dir" data-f="2"><span class="pid">PROC-03</span>Innovar en tecnología<span class="chg">Incorpora y valida la analítica predictiva</span></div>
+        <div class="proc dir" data-f="4"><span class="pid">PROC-04</span>Gestionar la sostenibilidad<span class="chg">Define el método de cálculo de la huella</span></div>
+      </div></div>
+      <div class="band ese on"><div class="bl">Esenciales</div><div class="row">
+        <div class="proc ind" data-f="7"><span class="pid">PROC-05</span>Gestionar la comercialización<span class="chg">Más retención; calificaciones por viaje</span></div>
+        <div class="proc core dir" data-f="1"><span class="pid">PROC-06</span>Gestionar el servicio de movilidad urbana<span class="chg">Proceso rediseñado: actividades, roles y reglas</span></div>
+      </div></div>
+      <div class="band sop on"><div class="bl">Soporte</div><div class="row">
+        <div class="proc ind" data-f="7"><span class="pid">PROC-07</span>Gestionar la administración<span class="chg">Registros digitales y auditables</span></div>
+        <div class="proc ind" data-f="7"><span class="pid">PROC-08</span>Gestionar los recursos financieros<span class="chg">Costo logístico real por zona y viaje</span></div>
+        <div class="proc ind" data-f="7"><span class="pid">PROC-09</span>Gestionar las compras y el abastecimiento<span class="chg">Compra según la demanda anticipada</span></div>
+        <div class="proc dir" data-f="3"><span class="pid">PROC-10</span>Gestionar la infraestructura IT y la ciberseguridad<span class="chg">Integra monitoreo, taller y reclamos</span></div>
+        <div class="proc dir" data-f="6"><span class="pid">PROC-11</span>Gestionar el talento humano<span class="chg">Capacita supervisores y cuadrillas</span></div>
+      </div></div>
+      <div class="legend-dir"><span><i style="box-shadow:0 0 0 .4rem var(--green) inset"></i>Directos</span><span><i style="box-shadow:0 0 0 .3rem #b9c3cf inset"></i>Indirectos</span></div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">La mejora toca procesos directos, que ejecutan actividades nuevas o rediseñadas, e indirectos, cuyos insumos o resultados cambian. <span class="src">[B.11.3]</span></p>
+    <p data-f="1">Gestionar el servicio de movilidad urbana es el proceso rediseñado: desaparecen la evaluación manual de reportes cada 4 horas y el cuaderno/Excel; se suman la validación de aptitud y la clasificación al ingreso al depósito. El supervisor pasa a gestionar excepciones sobre un tablero predictivo y las cuadrillas reciben rutas optimizadas. Se formalizan las reglas: bloqueo bajo el 20 % de batería, validación de zona al cierre y priorización automática bajo el 85 %. <span class="src">[B.11.3, B.11.2]</span></p>
+    <p data-f="2">Innovar en tecnología incorpora la analítica predictiva: selecciona el modelo, define las variables de demanda —hora, clima, agenda urbana— y valida periódicamente su precisión. <span class="src">[B.11.3]</span></p>
+    <p data-f="3">Infraestructura IT construye la integración entre las plataformas hoy aisladas de monitoreo, taller y reclamos, el canal de datos con el municipio y la protección de los datos de geolocalización que exige la Ley 25.326. <span class="src">[B.11.3]</span></p>
+    <p data-f="4">Gestionar la sostenibilidad deja de estimar la huella en planillas: define el método de cálculo —factor de emisión por kilómetro, criterio de zona crítica— y valida el indicador que genera el sistema. <span class="src">[B.11.3]</span></p>
+    <p data-f="5">Gestionar alianzas y sostenibilidad acuerda ese método con el municipio y pasa a reportar sobre evidencia trazable: insumo central para renovar la licencia. <span class="src">[B.11.3]</span></p>
+    <p data-f="6">Talento humano capacita a supervisores y cuadrillas en el nuevo modo de trabajo y acompaña el dimensionamiento de turnos para sostener el 85 %. <span class="src">[B.11.3]</span></p>
+    <p data-f="7">Indirectos: finanzas obtiene el costo logístico real por zona y viaje; comercialización se beneficia de la disponibilidad y recibe las calificaciones por viaje; dirección decide con datos en tiempo real en lugar de cuatro horas de latencia; administración pasa a registros digitales, fechados y auditables; y compras abastece según la demanda anticipada. <span class="src">[B.11.3]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="alineacion" data-num="18" data-parte="2" data-layout="escenario" data-escena="fondo" data-min="0.75" data-frags="5" data-title="¿Por qué es relevante?">
+  <div class="stage">
+    <h2 class="h1 rv" style="margin-bottom:1.2rem">¿Por qué es relevante?</h2>
+    <div class="trace">
+      <div class="hd rv"><div>Eje</div><div>Objetivo</div><div>Hallazgo del análisis</div><div>Función SIOFS</div></div>
+      <div class="tr frag" data-f="1" data-fuente="B.11.4 · A.3 OBJ-01"><div class="eje">Disponibilidad</div><div class="ob"><span class="h">&lt; 60 %</span> → <span class="m">≥ 85 %</span><small>8 meses</small></div><div class="tags"><span class="tg D">D3</span><span class="tg A">A2</span></div><div class="tags"><span class="tg S">M02</span><span class="tg S">M03/M04</span><span class="tg S">M06</span></div></div>
+      <div class="tr frag" data-f="2" data-fuente="B.11.4 · A.3 OBJ-04"><div class="eje">Calidad del servicio</div><div class="ob"><span class="h">22 %</span> → <span class="m">&lt; 2 %</span><small>6 meses</small></div><div class="tags"><span class="tg D">D4</span><span class="tg A">A5</span></div><div class="tags"><span class="tg S">M05</span><span class="tg S">M02</span></div></div>
+      <div class="tr frag" data-f="3" data-fuente="B.11.4 · A.3 OBJ-02"><div class="eje">Eficiencia</div><div class="ob"><span class="h">35 %</span> → <span class="m">&lt; 20 %</span><small>12 meses</small></div><div class="tags"><span class="tg D">D3</span></div><div class="tags"><span class="tg S">M03/M04</span><span class="tg S">M10</span></div></div>
+      <div class="tr frag" data-f="4" data-fuente="B.11.4 · A.3 OBJ-03"><div class="eje">Cliente</div><div class="ob"><span class="h">3,8</span> → <span class="m">&gt; 4,5</span> · <span class="h">67 %</span> → <span class="m">80 %</span><small>8 meses</small></div><div class="tags"><span class="tg D">D2</span><span class="tg A">A5</span></div><div class="tags"><span class="tg S">M05</span><span class="tg S">Soporte con telemetría</span></div></div>
+      <div class="tr frag" data-f="5" data-fuente="B.11.4 · A.3 OBJ-05"><div class="eje">Sostenibilidad / regulación</div><div class="ob"><span class="m">−25 %</span> huella · <span class="m">−50 %</span> reclamos<small>licencia en 8 meses</small></div><div class="tags"><span class="tg D">D1</span><span class="tg D">D5</span><span class="tg A">A2</span><span class="tg A">A4</span></div><div class="tags"><span class="tg S">M07</span><span class="tg S">M10</span><span class="tg S">M11/M12</span></div></div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">¿Por qué es relevante? Porque cada eje estratégico queda trazado a un objetivo, a un hallazgo del análisis y a una función de la propuesta. <span class="src">[B.11.4]</span></p>
+    <p data-f="1">Disponibilidad: de menos de 60 % a 85 % o más en 8 meses; responde a D3, la redistribución reactiva, y a A2, la licencia. El software ordena la decisión, pero la priorización solo sirve si hay cuadrillas y camionetas asignadas a esas zonas en los picos y si las unidades rotas vuelven rápido a la calle: por eso también hay que dimensionar turnos y acortar el retorno tras una reparación, con la clasificación automática al ingreso al depósito. <span class="src">[B.11.4, B.11.2 M06]</span></p>
+    <p data-f="2">Calidad del servicio: viajes no concretados del 22 % a menos del 2 % en 6 meses, atacando D4 y A5 con el bloqueo automático de unidades no aptas y la anticipación de faltantes. <span class="src">[B.11.4, B.11.2]</span></p>
+    <p data-f="3">Eficiencia: la logística del 35 % a menos del 20 % del gasto en 12 meses, con prioridades y rutas automáticas y tableros de kilómetros y costos. <span class="src">[B.11.4, B.11.2]</span></p>
+    <p data-f="4">Cliente: calificación de 3,8 a más de 4,5 y retención de 67 % a 80 % en 8 meses. La calificación se trata como resultado: se monitorea con los viajes no concretados y el tiempo de resolución de reclamos, por zona y tipo de incidente. <span class="src">[B.11.4, B.11.5]</span></p>
+    <p data-f="5">Sostenibilidad y regulación: menos 25 % de huella porque se recorren menos kilómetros en vacío, y menos 50 % de reclamos vecinales por la validación de zona al cierre y la detección de unidades inmovilizadas. Lo auditable está en el origen del dato: registros de telemetría y GPS fechados, asociados a un vehículo y un viaje, con un método de cálculo acordado de antemano. <span class="src">[B.11.4, B.11.5]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="valor" data-num="19" data-parte="2" data-layout="escenario" data-escena="fondo" data-min="0.5" data-frags="1" data-title="¿Para quién es valioso?">
+  <div class="stage">
+    <h2 class="h1 rv" style="margin-bottom:2.4rem">¿Para quién es valioso?</h2>
+    <div class="flips rv">
+      <div class="flip" data-f="1"><div class="face front"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-users-three"/></svg>Usuarios</h4><span class="tagx">Hoy</span><p>Unidades sin batería o con fallas</p></div>
+        <div class="face back"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-users-three"/></svg>Usuarios</h4><span class="tagx">Con la mejora</span><p>Unidades realmente disponibles y soporte que resuelve</p></div></div>
+      <div class="flip" data-f="1"><div class="face front"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-bank"/></svg>Municipio y comunidad</h4><span class="tagx">Hoy</span><p>Camionetas diésel y veredas obstruidas</p></div>
+        <div class="face back"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-bank"/></svg>Municipio y comunidad</h4><span class="tagx">Con la mejora</span><p>85 % verificable, menos obstrucciones, métricas trazables</p></div></div>
+      <div class="flip" data-f="1"><div class="face front"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-truck"/></svg>Operaciones / Logística</h4><span class="tagx">Hoy</span><p>Rutas «a ojo» y viajes en vacío</p></div>
+        <div class="face back"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-truck"/></svg>Operaciones / Logística</h4><span class="tagx">Con la mejora</span><p>Planificación anticipada, rutas claras, menos km en vacío</p></div></div>
+      <div class="flip" data-f="1"><div class="face front"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-wrench"/></svg>Mantenimiento / Recarga</h4><span class="tagx">Hoy</span><p>Unidades mezcladas, sin diagnóstico previo</p></div>
+        <div class="face back"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-wrench"/></svg>Mantenimiento / Recarga</h4><span class="tagx">Con la mejora</span><p>Prioridades y estados sincronizados con la app</p></div></div>
+      <div class="flip" data-f="1"><div class="face front"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-headset"/></svg>Customer Success</h4><span class="tagx">Hoy</span><p>Atención sin telemetría del vehículo</p></div>
+        <div class="face back"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-headset"/></svg>Customer Success</h4><span class="tagx">Con la mejora</span><p>Reclamos con telemetría en tiempo real</p></div></div>
+      <div class="flip" data-f="1"><div class="face front"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-chart-line-up"/></svg>Dirección / Finanzas</h4><span class="tagx">Hoy</span><p>Logística: 35 % del gasto</p></div>
+        <div class="face back"><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-chart-line-up"/></svg>Dirección / Finanzas</h4><span class="tagx">Con la mejora</span><p>Menor costo, KPI confiables, menos riesgo de perder la concesión</p></div></div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Volvemos a los grupos de interés: así están hoy. Usuarios con unidades sin batería, municipio y vecinos con camionetas diésel y veredas obstruidas, logística con rutas «a ojo», taller con unidades mezcladas, soporte sin telemetría y una logística que se lleva el 35 % del gasto. <span class="src">[B.8, A.7.5]</span></p>
+    <p data-f="1">Con la mejora: los usuarios encuentran unidades realmente disponibles y un soporte que resuelve; municipio y comunidad, cumplimiento verificable del 85 %, menos obstrucciones y métricas trazables; operaciones, planificación anticipada y menos kilómetros en vacío; mantenimiento, prioridades y estados digitales sincronizados con la app; Customer Success, reclamos con telemetría en tiempo real; y la dirección, menor costo operativo, indicadores confiables y menos riesgo de perder la concesión. <span class="src">[B.11.6]</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-id="cierre" data-num="20" data-parte="3" data-layout="cierre" data-escena="ambiente" data-min="0.5" data-title="Cierre">
+  <div class="cover">
+    <div class="thanks rv">Gracias</div>
+    <div class="q rv">¿Preguntas?</div>
+    <p class="course rv">E-MOVE · Gestión de la Mejora de Procesos · TPI 2026 · UTN FRC</p>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Para cerrar: E-MOVE tiene la tecnología y la escala, pero el proceso que sostiene el servicio opera de forma reactiva, manual y fragmentada. Los números lo muestran: menos del 60 % de disponibilidad en zonas críticas, 22 % de viajes no concretados y una licencia que vence en 8 meses. La propuesta apunta a resultados medibles a 6, 8 y 12 meses. Gracias. ¿Preguntas? Durante las preguntas, la tecla H deja solo el mapa de fondo; los anexos están después de esta diapositiva. <span class="src">[A.5.4, A.3]</span></p>
+  </aside>
+</section>
+
+<!-- ======================= ANEXOS (fuera del conteo y del cronómetro) ======================= -->
+<section class="slide" data-id="a1" data-num="A1" data-parte="a" data-layout="escenario" data-escena="fondo" data-min="0" data-title="Anexo · SIPOC">
+  <div class="stage">
+    <h2 class="h1 rv" style="font-size:5.6rem;margin-bottom:2.4rem">Anexo · SIPOC</h2>
+    <div class="annex-grid c5 rv">
+      <div class="acol"><h5><span>S</span>Proveedores</h5><ul>
+        <li>Gestión de comercialización</li><li>Compras y abastecimiento</li><li>Talento humano</li><li>Infraestructura IT y ciberseguridad</li><li>Municipio / gobierno local</li><li>ANSV</li><li>AFIP</li></ul></div>
+      <div class="acol"><h5><span>I</span>Entradas</h5><ul>
+        <li>Usuario habilitado y activado</li><li>Aptitud de clientes corporativos</li><li>Condición comercial del viaje</li><li data-fuente="B.6.1 IN-04">Flota: 1.200 scooters, 350 bicis</li><li>Repuestos · insumos de depósito</li><li>Utilitarios para redistribuir</li><li>Personal capacitado</li><li>App · pasarela de pagos · telemetría IoT</li><li>Zonas habilitadas · normativa · licencia</li><li data-fuente="B.6.1 IN-15">Ley N° 24.449 · autorización fiscal</li></ul></div>
+      <div class="acol"><h5><span>P</span>Proceso</h5><ul>
+        <li>Solicitud</li><li>Localizar y desbloquear</li><li>Viaje monitoreado</li><li>Cierre y cobro</li><li>Recuperación</li><li>Redistribución</li></ul></div>
+      <div class="acol"><h5><span>O</span>Salidas</h5><ul>
+        <li>Registros operativos (km, incidentes)</li><li>Viaje seguro, monitoreado y cobrado</li><li>Uso según el convenio</li><li>Cobros por viaje finalizado</li><li>Información operativa</li><li>Calificaciones y comentarios</li></ul></div>
+      <div class="acol"><h5><span>C</span>Clientes</h5><ul>
+        <li>Alianzas y sostenibilidad</li><li>Usuario individual</li><li>Empleado corporativo</li><li>Gestión financiera</li><li>Dirección estratégica</li><li>Comercialización</li></ul></div>
+    </div>
+  </div>
+  <aside class="nota"><p data-f="0">SIPOC del proceso, para responder preguntas. Proveedores: los procesos de comercialización, compras, talento humano e infraestructura IT, el municipio, la ANSV y la AFIP. Las salidas van a los procesos de sostenibilidad, a usuarios y empleados corporativos, a finanzas, a la dirección y a comercialización. <span class="src">[B.6]</span></p></aside>
+</section>
+
+<section class="slide" data-id="a2" data-num="A2" data-parte="a" data-layout="escenario" data-escena="fondo" data-min="0" data-title="Anexo · Reglas de negocio">
+  <div class="stage">
+    <h2 class="h1 rv" style="font-size:5.6rem;margin-bottom:2.4rem">Anexo · Reglas de negocio</h2>
+    <div class="annex-grid c2 rv" style="grid-template-columns:repeat(4,1fr)">
+      <div class="card" data-fuente="B.7.2 RN-01"><span class="cid">RN-01</span><p>Menos del 20 % de batería: no se alquila y va a recarga</p><span class="flag">la propuesta la formaliza</span></div>
+      <div class="card"><span class="cid">RN-02</span><p>Corporativo que supera el cupo mensual: excedente a tarifa individual</p></div>
+      <div class="card"><span class="cid">RN-03</span><p>Fuera de zona permitida: el viaje sigue facturándose</p><span class="flag">la propuesta la formaliza</span></div>
+      <div class="card"><span class="cid">RN-04</span><p>Daño visible no reportado: la responsabilidad es del usuario</p></div>
+      <div class="card"><span class="cid">RN-05</span><p>Daño confirmado: se cobra según tabla de costos</p></div>
+      <div class="card" data-fuente="B.7.2 RN-06"><span class="cid">RN-06</span><p>Zona por debajo del 85 %: se prioriza la redistribución</p><span class="flag">la propuesta la formaliza</span></div>
+      <div class="card"><span class="cid">RN-07</span><p>Viaje con reclamo: cobro pendiente de revisión</p></div>
+      <div class="card"><span class="cid">RN-08</span><p>Corporativos: facturación consolidada mensual</p></div>
+    </div>
+  </div>
+  <aside class="nota"><p data-f="0">Las reglas internas de los términos y condiciones. Ojo: el bloqueo bajo el 20 % de batería, la facturación continua fuera de zona permitida y la priorización bajo el 85 % figuran en el Miro como condiciones hoy inexistentes que la mejora formaliza. <span class="src">[B.7.2, B.11.2]</span></p></aside>
+</section>
+
+<section class="slide" data-id="a3" data-num="A3" data-parte="a" data-layout="escenario" data-escena="fondo" data-min="0" data-title="Anexo · Marco regulatorio">
+  <div class="stage">
+    <h2 class="h1 rv" style="font-size:5.6rem;margin-bottom:2.4rem">Anexo · Marco regulatorio</h2>
+    <div class="annex-grid c2 rv" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card" data-fuente="B.7.1 RX-01"><span class="cid">Nacional · Ley N° 24.449</span><p>Tránsito: velocidad máxima, categorías y circulación</p></div>
+      <div class="card" data-fuente="B.7.1 RX-02"><span class="cid">Nacional · Ley N° 25.326</span><p>Protección de datos personales y geolocalización</p></div>
+      <div class="card"><span class="cid">Nacional · AFIP</span><p>Autorización fiscal del comprobante para facturar</p></div>
+      <div class="card" data-fuente="B.7.1 RM-07"><span class="cid">Municipal · Ordenanza N° 13.549</span><p>Registro de aplicaciones de transporte</p></div>
+      <div class="card" data-fuente="B.7.1 RM-01"><span class="cid">Municipal · Licencia de operación</span><p>Zonas habilitadas, 85 % en zonas críticas, reducción de huella</p></div>
+      <div class="card"><span class="cid">Municipal · Tasas operativas</span><p>Pago de las tasas correspondientes</p></div>
+    </div>
+  </div>
+  <aside class="nota"><p data-f="0">Marco regulatorio según el Miro: a nivel nacional, la Ley de Tránsito 24.449, la Ley de Protección de Datos Personales 25.326 —que alcanza la geolocalización— y la autorización fiscal de AFIP. A nivel municipal, la Ordenanza 13.549 de Córdoba, la licencia de operación con sus exigencias y las tasas operativas. <span class="src">[B.7.1]</span></p></aside>
+</section>
+
+<section class="slide" data-id="a4" data-num="A4" data-parte="a" data-layout="escenario" data-escena="fondo" data-min="0" data-title="Anexo · Voces del relevamiento">
+  <div class="stage">
+    <h2 class="h1 rv" style="font-size:5.6rem;margin-bottom:2.4rem">Anexo · Voces del relevamiento</h2>
+    <div class="annex-grid c2 rv">
+      <div class="card quote">Si no se profesionaliza la trazabilidad ambiental, hay riesgo real de perder la concesión.<span class="who">Directora de Alianzas y Gestión Regulatoria · A.7.1</span></div>
+      <div class="card quote">Calcula «a ojo» cuántas camionetas mandar y llama por teléfono: gestión «totalmente artesanal».<span class="who">Supervisor del Centro de Monitoreo Digital · A.7.2</span></div>
+      <div class="card quote">Recorren «muchísimos kilómetros en vacío», dando vueltas a ciegas.<span class="who">Chofer de Cuadrilla de Logística · A.7.3</span></div>
+      <div class="card quote">Un scooter descargado vuelve a la calle porque en la app sigue figurando «Disponible».<span class="who">Técnico de Mantenimiento y Recarga · A.7.4</span></div>
+      <div class="card quote" data-fuente="A.7.5">El 22 % de los viajes que se intentan iniciar terminan cancelados.<span class="who">Experiencia de Usuario y Customer Success · A.7.5</span></div>
+    </div>
+  </div>
+  <aside class="nota"><p data-f="0">Síntesis de las entrevistas del caso. Las comillas marcan las expresiones textuales; el resto es el contenido resumido que trae el caso. <span class="src">[A.7]</span></p></aside>
+</section>
+
+<section class="slide" data-id="a5" data-num="A5" data-parte="a" data-layout="escenario" data-escena="fondo" data-min="0" data-title="Anexo · Tendencias">
+  <div class="stage">
+    <h2 class="h1 rv" style="font-size:5.6rem;margin-bottom:2.4rem">Anexo · Tendencias que impulsan la mejora</h2>
+    <div class="annex-grid c2 rv" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card"><span class="cid">Movilidad consciente</span><p>Su razón de ser; hoy flaquea por las camionetas a combustión</p></div>
+      <div class="card"><span class="cid">Comercio ininterrumpido</span><p>Unidades disponibles las 24 horas en puntos estratégicos</p></div>
+      <div class="card"><span class="cid">Todo predictivo</span><p>Anticipar con datos en tiempo real; hoy, reportes cada 4 horas</p></div>
+      <div class="card"><span class="cid">Servicios accesibles</span><p>Acceso sencillo, rápido y confiable; diseño universal</p></div>
+      <div class="card"><span class="cid">Automatización e IoT</span><p>Vincular las bicis con apps de salud</p></div>
+    </div>
+  </div>
+  <aside class="nota"><p data-f="0">Tendencias relevadas por el equipo: movilidad consciente, comercio ininterrumpido y todo predictivo a nivel global; servicios accesibles y automatización con IoT del lado del cliente. La que más empuja esta mejora es «todo predictivo»: E-MOVE decide sobre reportes cada cuatro horas, sin modelos predictivos. <span class="src">[B.4]</span></p></aside>
+</section>
+
+</main>

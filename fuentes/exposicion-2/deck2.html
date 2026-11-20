@@ -1,0 +1,440 @@
+<main id="deck">
+
+<!-- ======================= 00 · PORTADA (E1) ======================= -->
+<section class="slide" data-id="portada" data-num="0" data-parte="0" data-layout="portada" data-escena="ambiente" data-min="0.5" data-title="Portada" data-who="E1">
+  <div class="cover">
+    <div class="wordmark rv" id="cvWord">E<i>-</i>MOVE</div>
+    <h1 class="title rv" id="cvTitle">Rediseño del servicio de movilidad urbana</h1>
+    <p class="sub rv" id="cvSub">La mejora: objetivos, tecnología e implementación</p>
+    <p class="course rv" id="cvCourse">Gestión de la Mejora de Procesos · TPI 2026 · UTN FRC · Exposición 2</p>
+    <div class="team" id="team" aria-label="Integrantes del grupo"></div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Buenas. Somos el grupo de E-MOVE —acá están nuestros nombres— y en esta segunda exposición presentamos la mejora del proceso que venimos analizando: gestionar el servicio de movilidad urbana. No vamos a repetir el diagnóstico: hoy contamos qué parte del proceso transformamos, qué objetivos medibles perseguimos, la tecnología que lo hace posible y cómo lo implementamos en doce meses. <span class="src">[C.1 · C.3]</span></p>
+  </aside>
+</section>
+
+<!-- ======================= 01 · PUNTO DE PARTIDA (E1) ======================= -->
+<section class="slide" data-id="partida" data-num="1" data-parte="1" data-layout="mapa" data-escena="hoy" data-min="1.25" data-title="De dónde partimos" data-who="E1">
+  <div class="pane">
+    <div class="kicker rv"><b>Entregas anteriores</b> · en una línea</div>
+    <h2 class="h1 rv">De dónde partimos</h2>
+    <div class="st4">
+      <div class="rv" data-fuente="C.2.1 · A.5.4"><span class="num r">&lt; 60 %</span><span class="lbl">disponibilidad en zonas críticas en hora pico</span></div>
+      <div class="rv" data-fuente="C.2.2 · A.5.4"><span class="num r">22 %</span><span class="lbl">de los viajes que se intentan no se concreta</span></div>
+      <div class="rv" data-fuente="C.2.3 · A.5.4"><span class="num a">35 %</span><span class="lbl">del gasto operativo se va en logística</span></div>
+      <div class="rv" data-fuente="A.5.3 · C.3 HITO 5"><span class="num a">8 meses</span><span class="lbl">para renovar la licencia municipal</span></div>
+    </div>
+    <div class="patt rv">Información tardía · decisiones manuales · sistemas aislados</div>
+    <div class="agenda frag" data-f="1">
+      <div class="ag-t">Hoy: la mejora</div>
+      <ol>
+        <li><i data-ic="crop"></i>Alcance</li>
+        <li><i data-ic="target"></i>Objetivos</li>
+        <li><i data-ic="cpu"></i>Tecnología</li>
+        <li><i data-ic="flow-arrow"></i>Rediseño</li>
+        <li><i data-ic="calendar-check"></i>Implementación</li>
+        <li><i data-ic="presentation-chart"></i>Decisiones</li>
+      </ol>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">En las entregas anteriores analizamos cómo funciona hoy el proceso, y lo resumimos en cuatro números: en hora pico, en las zonas críticas hay menos del 60 % de unidades disponibles; el 22 % de los viajes que se intentan no se concreta; la logística se lleva el 35 % del gasto operativo; y la licencia municipal vence en ocho meses. Detrás hay un mismo patrón, el que ven en el mapa: información que llega tarde, decisiones manuales y sistemas que no se hablan. <span class="src">[A.5 · C.2]</span></p>
+    <p data-f="1">Hoy presentamos exclusivamente la mejora: qué parte del proceso se transforma, qué objetivos medibles buscamos, la solución tecnológica que la hace posible, cómo cambia el proceso, cómo la implementamos y qué información nos va a dar para decidir. Arranca [E2] con el alcance.</p>
+  </aside>
+</section>
+
+<!-- ======================= 02 · ALCANCE (E2) ======================= -->
+<section class="slide" data-id="alcance" data-num="2" data-parte="1" data-layout="escenario" data-escena="fondo" data-min="1.5" data-frags="5" data-title="Alcance de la mejora" data-who="E2">
+  <div class="stage">
+    <div class="kicker rv"><b>PROC-06</b> · Gestionar el servicio de movilidad urbana</div>
+    <h2 class="h1 rv">Qué parte del proceso se transforma</h2>
+    <div class="sflow rv" id="sflow" data-fuente="B.5 · C.1">
+      <div class="stp" data-k="1"><span class="n">1</span>Solicitud</div>
+      <div class="stp" data-k="2" data-hot="1"><span class="n">2</span>Localizar y desbloquear</div>
+      <div class="stp" data-k="3"><span class="n">3</span>Viaje monitoreado</div>
+      <div class="stp v3" data-k="4" data-hot="2"><span class="n">4</span>Cierre y cobro</div>
+      <div class="stp" data-k="5" data-hot="3"><span class="n">5</span>Recuperación</div>
+      <div class="stp" data-k="6" data-hot="4"><span class="n">6</span>Redistribución</div>
+      <div class="stp" data-k="7"><span class="n">7</span>Disponible otra vez</div>
+    </div>
+    <div class="loopnote rv"><i data-ic="arrows-clockwise"></i>circuito cerrado: la unidad vuelve a estar disponible</div>
+    <div class="scall">
+      <div class="cal p1 frag" data-f="1" style="grid-column:2" data-fuente="C.1.1 paso 5 · RN-01"><b>Solo se ofrecen unidades aptas</b>bloqueo automático con &lt; 20 % de batería o falla (RN-01)<span class="pv">PV1</span></div>
+      <div class="cal p3 frag" data-f="2" style="grid-column:4" data-fuente="C.1.3 paso 5 · RN-03"><b>Cierre en zona permitida</b>geofencing; fuera de zona sigue facturando (RN-03)<span class="pv">PV3</span></div>
+      <div class="cal p1 frag" data-f="3" style="grid-column:5" data-fuente="C.1.1 paso 6"><b>Triage antes del depósito</b>recarga, reparación o solo redistribución<span class="pv">PV1</span></div>
+      <div class="cal p1 frag" data-f="4" style="grid-column:6 / span 2" data-fuente="C.1.1 pasos 1 y 7 · C.1.2 paso 4 · RN-06"><b>Redistribución anticipada</b>se eliminan T29–T31 (reporte cada 4 h y rutas «a ojo»): prioridad automática bajo 85 % (RN-06) y rutas entre hubs<span class="pv">PV1 · PV2 · PV3</span></div>
+    </div>
+    <div class="limits frag" data-f="5">
+      <div class="lm in" data-fuente="C.1"><h4><i data-ic="check-circle"></i>Incluye</h4>actividades, reglas de negocio y participantes de PROC-06 · tecnología de soporte · relación con el municipio</div>
+      <div class="lm out" data-fuente="B.5 · C.2.6"><h4><i data-ic="minus-circle"></i>No incluye</h4>captar y activar usuarios (PROC-05) · rediseñar el cobro: la pasarela se integra tal como está</div>
+      <div class="lm act" data-fuente="C.1.1 recursos humanos"><h4><i data-ic="users-three"></i>Actores</h4>usuario · supervisor de monitoreo · cuadrillas · taller y depósito · Customer Success · municipio</div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Gracias. La mejora se mete en el proceso core, el que va desde que un usuario pide un vehículo hasta que la unidad vuelve a estar disponible. No cambiamos todo el circuito: intervenimos cuatro puntos, que son justo los que fallaban. <span class="src">[B.5 · C.1]</span></p>
+    <p data-f="1">Primero, al desbloquear: solo se ofrecen unidades aptas. Si la batería baja del 20 % o hay una falla registrada, la unidad se bloquea sola. Es la regla RN-01, que hoy está en los términos y condiciones pero el proceso no garantiza. <span class="src">[C.1.1 paso 5]</span></p>
+    <p data-f="2">Segundo, el cierre: el viaje solo termina dentro de una zona permitida; si no, se sigue facturando. Eso ataca las veredas tapadas. <span class="src">[C.1.3 paso 5]</span></p>
+    <p data-f="3">Tercero, la recuperación: cada unidad retirada llega al depósito ya clasificada —recarga, reparación o solo redistribución— en vez de llegar todo mezclado. <span class="src">[C.1.1 paso 6]</span></p>
+    <p data-f="4">Y cuarto, el corazón del cambio, la redistribución: se eliminan tres actividades del BPMN actual —generar el reporte cada cuatro horas, consultarlo y asignar rutas a ojo— y se reemplazan por una priorización automática que anticipa la demanda y arma rutas entre hubs. <span class="src">[C.1.1 paso 1 · C.1.2 paso 4]</span></p>
+    <p data-f="5">¿Qué queda afuera? La captación de usuarios, que es otro proceso, y el cobro, que se integra tal como está. Los actores son el usuario, el supervisor de monitoreo, las cuadrillas, el taller, Customer Success y el municipio.</p>
+  </aside>
+</section>
+
+<!-- ======================= 03 · TRES PROPUESTAS (E2) ======================= -->
+<section class="slide" data-id="propuestas" data-num="3" data-parte="1" data-layout="escenario" data-escena="fondo" data-min="1" data-frags="3" data-title="Tres propuestas de valor" data-who="E2">
+  <div class="stage">
+    <h2 class="h1 rv">Tres propuestas de valor, una sola mejora</h2>
+    <div class="gapline rv" data-fuente="B.11.2 · C.0">
+      <div class="g0"><small>Antes</small>reactiva, manual y fragmentada</div>
+      <div class="g1"><small>Brecha</small>información tardía · decisiones manuales · sistemas aislados</div>
+      <div class="g2"><small>Después</small>integrada, preventiva y basada en datos en tiempo real</div>
+    </div>
+    <div class="pvs">
+      <div class="pvc p1 frag" data-f="1" data-fuente="C.1.1">
+        <div class="pvh"><span class="pvn">PV1</span><span class="came-o">DA-1 + FO-1</span></div>
+        <h3>SIOFS</h3>
+        <p class="pvs-s">Sistema Integrado de Orquestación Inteligente de Flota y Servicio</p>
+        <ul class="pve"><li><i data-ic="check"></i>elimina la evaluación manual de reportes cada 4 h</li><li><i data-ic="check"></i>incorpora la validación automática de aptitud</li></ul>
+        <p class="pvl"><i data-ic="cpu"></i>Integrar y automatizar el núcleo del proceso</p>
+        <span class="pvtag">Eje tecnológico</span>
+      </div>
+      <div class="pvc p2 frag" data-f="2" data-fuente="C.1.2">
+        <div class="pvh"><span class="pvn">PV2</span><span class="came-o">DO-1 + DO-2</span></div>
+        <h3>Electrificación y ruteo dinámico</h3>
+        <p class="pvs-s">Logística de distribución con red de hubs</p>
+        <ul class="pve"><li><i data-ic="check"></i>elimina los recorridos a ciegas y los km en vacío</li><li><i data-ic="check"></i>recorridos planificados entre puntos fijos</li></ul>
+        <p class="pvl"><i data-ic="charging-station"></i>Rediseñar el circuito y reemplazar el activo contaminante</p>
+      </div>
+      <div class="pvc p3 frag" data-f="3" data-fuente="C.1.3">
+        <div class="pvh"><span class="pvn">PV3</span><span class="came-o">FA-1 + FA-2</span></div>
+        <h3>Saturación preventiva y convivencia urbana</h3>
+        <p class="pvs-s">Disponibilidad garantizada en zonas críticas</p>
+        <ul class="pve"><li><i data-ic="check"></i>la reposición se hace antes del pico</li><li><i data-ic="check"></i>retiro proactivo de unidades inmovilizadas</li></ul>
+        <p class="pvl"><i data-ic="map-pin-area"></i>Reponer antes del pico y abrir un canal con los vecinos</p>
+      </div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">La brecha es la que ya conocen: pasar de una operación reactiva, manual y fragmentada a una integrada, preventiva y basada en datos en tiempo real. Para cerrarla, las estrategias del CAME se convirtieron en tres propuestas de valor. <span class="src">[B.11.2 · C.5]</span></p>
+    <p data-f="1">La primera es el SIOFS, el sistema que integra y automatiza el núcleo del proceso. Sale de las estrategias DA-1 y FO-1, y es el eje tecnológico de todo lo que sigue. <span class="src">[C.1.1]</span></p>
+    <p data-f="2">La segunda electrifica la logística: red de hubs de recarga, ruteo dinámico y reemplazo progresivo de las camionetas a combustión. <span class="src">[C.1.2]</span></p>
+    <p data-f="3">Y la tercera garantiza la disponibilidad: reponer antes del pico y abrir un canal con los vecinos. Qué queremos lograr con las tres, lo presenta [E3]. <span class="src">[C.1.3]</span></p>
+  </aside>
+</section>
+
+<!-- ======================= 04 · OBJETIVOS GENERALES (E3) ======================= -->
+<section class="slide" data-id="generales" data-num="4" data-parte="2" data-layout="escenario" data-escena="fondo" data-min="0.75" data-title="Objetivos generales" data-who="E3">
+  <div class="stage">
+    <div class="kicker rv"><b>Objetivos</b> · generales</div>
+    <h2 class="h1 rv">Qué busca la organización con el cambio</h2>
+    <div class="gen">
+      <div class="gt rv" data-fuente="C.2.1 · C.2.2"><i data-ic="map-pin-area"></i><h3>Disponibilidad garantizada</h3><p>unidades aptas donde y cuando se necesitan</p><span class="os">O1 · O2</span></div>
+      <div class="gt rv" data-fuente="C.2.3"><i data-ic="path"></i><h3>Eficiencia logística</h3><p>menos costo y menos kilómetros en vacío</p><span class="os">O3</span></div>
+      <div class="gt rv" data-fuente="C.2.4 · C.2.5"><i data-ic="smiley"></i><h3>Mejor experiencia</h3><p>usuarios satisfechos que vuelven a viajar</p><span class="os">O4 · O5</span></div>
+      <div class="gt rv" data-fuente="C.2.6 · C.2.7"><i data-ic="leaf"></i><h3>Sostenible y verificable</h3><p>huella auditable y veredas libres</p><span class="os">O6 · O7</span></div>
+      <div class="gt rv" data-fuente="C.1.1 · C.2.6 ind. 6.2"><i data-ic="share-network"></i><h3>Información integrada</h3><p>un solo dato, en tiempo real, para decidir</p><span class="os">transversal</span></div>
+    </div>
+    <p class="genline rv">Cada objetivo general se baja a objetivos específicos <b>SMART</b><span class="smart"><span>S</span><span>M</span><span>A</span><span>R</span><span>T</span></span> — específicos, medibles, alcanzables, relevantes y con plazo —, cada uno con su indicador.</p>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Gracias. La organización persigue cinco objetivos generales: garantizar unidades aptas donde y cuando se necesitan; una logística más eficiente; una mejor experiencia, para que el usuario vuelva a viajar; una operación sostenible y verificable, que conviva con la ciudad; y algo que atraviesa todo: información integrada y trazable para decidir. Cada uno se baja a objetivos SMART con su indicador. <span class="src">[C.2]</span></p>
+  </aside>
+</section>
+
+<!-- ======================= 05 · OBJETIVOS SMART (E3) ======================= -->
+<section class="slide" data-id="smart" data-num="5" data-parte="2" data-layout="escenario" data-escena="fondo" data-min="2" data-frags="1" data-title="Objetivos SMART con indicadores" data-who="E3">
+  <div class="stage">
+    <h2 class="h1 rv" style="margin-bottom:2.2rem">Objetivos específicos: medibles y con plazo</h2>
+    <div class="goals cmp">
+      <div class="goal rv" data-fuente="C.2.1">
+        <div class="gl"><span class="oc">O1</span>Disponibilidad en zonas críticas<small><b>DZC</b> disponibles ÷ requeridas · cada 15 min</small></div>
+        <div class="track" data-max="100" data-h="60" data-ht="&lt; 60 %" data-m="85" data-mt="≥ 85 %"></div>
+        <div class="plazo">8<small>MESES</small></div>
+      </div>
+      <div class="goal rv" data-fuente="C.2.2">
+        <div class="gl"><span class="oc">O2</span>Viajes iniciados no concretados<small><b>TVNC</b> cancelados ÷ intentos · bloqueo &lt; 2 min</small></div>
+        <div class="track" data-max="100" data-h="22" data-ht="22 %" data-m="2" data-mt="&lt; 2 %"></div>
+        <div class="plazo">6<small>MESES</small></div>
+      </div>
+      <div class="goal rv" data-fuente="C.2.3">
+        <div class="gl"><span class="oc">O3</span>Costo logístico sobre el gasto<small><b>PCL</b> costo de redistribución ÷ gasto operativo</small></div>
+        <div class="track" data-max="100" data-h="35" data-ht="35 %" data-m="20" data-mt="&lt; 20 %"></div>
+        <div class="plazo">12<small>MESES</small></div>
+      </div>
+      <div class="goal rv" data-fuente="C.2.6">
+        <div class="gl"><span class="oc">O6</span>Huella logística por viaje<small><b>HCV</b> km × factor de emisión ÷ viajes</small></div>
+        <div class="track" data-max="100" data-h="100" data-ht="línea base" data-m="75" data-mt="−25 %"></div>
+        <div class="plazo">8<small>MESES</small></div>
+      </div>
+      <div class="goal rv" data-fuente="C.2.7">
+        <div class="gl"><span class="oc">O7</span>Reclamos vecinales por obstrucción<small><b>VDO</b> contra el trimestre previo</small></div>
+        <div class="track" data-max="100" data-h="100" data-ht="línea base" data-m="50" data-mt="−50 %"></div>
+        <div class="plazo">8<small>MESES</small></div>
+      </div>
+    </div>
+    <div class="smfoot rv" data-fuente="C.2.4 · C.2.5">Además: calificación de la app <b>3,8 → &gt; 4,5</b> y retención mensual <b>67 % → 80 %</b>, en 8 meses</div>
+    <div class="smline frag" data-f="1">Estos objetivos definen qué necesitamos lograr y orientan la elección de la tecnología</div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Elegimos cinco de los siete objetivos SMART; cada uno tiene un indicador de resultado y otros de proceso, que nos avisan antes si vamos bien. El primero: disponibilidad en zonas críticas en hora pico, de menos del 60 % a 85 % o más en ocho meses. Se mide con la DZC, unidades disponibles sobre las que la zona necesita, recalculada cada quince minutos. El segundo, viajes que no se concretan: del 22 % a menos del 2 % en seis meses, medido con el escaneo del QR; como control de proceso, una unidad no apta tiene que bloquearse en menos de dos minutos. El tercero, eficiencia: la logística tiene que bajar del 35 % a menos del 20 % del gasto operativo en doce meses. El cuarto, la huella de carbono de la logística por viaje: menos 25 % respecto de la línea base. Y el quinto, la mitad de reclamos vecinales por obstrucción. Además, la calificación y la retención, en ocho meses. <span class="src">[C.2]</span></p>
+    <p data-f="1">Estos objetivos definen qué necesitamos lograr, y orientan directamente la elección de la tecnología. Eso lo presenta [E4].</p>
+  </aside>
+</section>
+
+<!-- ======================= 06 · IMPACTO TECNOLÓGICO (E4) ======================= -->
+<section class="slide" data-id="impacto" data-num="6" data-parte="3" data-layout="mapa" data-escena="objetivo" data-min="2" data-frags="1" data-title="Impacto tecnológico" data-who="E4">
+  <div class="pane">
+    <div class="kicker rv"><b>Impacto tecnológico</b></div>
+    <h2 class="h1 rv" style="font-size:5.6rem;margin-bottom:2.4rem">Qué cambia la tecnología</h2>
+    <ul class="wins imp">
+      <li class="rv" data-fuente="C.2.2 ind. 2.2"><i data-ic="lightning"></i><div>Automatiza los controles críticos<small>una unidad no apta se bloquea en &lt; 2 min</small></div></li>
+      <li class="rv" data-fuente="C.5 estado maestro"><i data-ic="stack"></i><div>Integra datos dispersos<small>un estado maestro por vehículo; hoy, tres sistemas</small></div></li>
+      <li class="rv" data-fuente="C.2.1 ind. 1.1"><i data-ic="clock-countdown"></i><div>Control en tiempo real<small>disponibilidad cada 15 min, no cada 4 h</small></div></li>
+      <li class="rv" data-fuente="C.2.2 ind. 2.3"><i data-ic="clipboard-text"></i><div>Menos error humano<small>se registra en el momento: sin cuaderno ni Excel</small></div></li>
+      <li class="rv" data-fuente="C.2.6 ind. 6.2"><i data-ic="seal-check"></i><div>Registros auditables<small>100 % de los indicadores rastreables al dato</small></div></li>
+      <li class="rv" data-fuente="C.1.1 paso 9"><i data-ic="headset"></i><div>Mejor experiencia<small>el soporte ve la telemetría real del vehículo</small></div></li>
+    </ul>
+    <div class="exm frag" data-f="1" data-fuente="A.7.4 · C.1.1 paso 5"><b>Ejemplo del caso</b>El scooter descargado que hoy vuelve a la calle «Disponible» queda bloqueado solo.</div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Gracias. ¿Qué cambia la tecnología en el proceso? Seis cosas. Automatiza los controles críticos: una unidad no apta se bloquea sola en menos de dos minutos. Integra datos que hoy están dispersos: ubicación, batería, taller y reclamos pasan a un único estado maestro por vehículo. Da control en tiempo real: la disponibilidad se recalcula cada quince minutos, no cada cuatro horas. Reduce el error humano, porque se registra en el momento y desaparecen el cuaderno y el Excel. Deja registros auditables: cada número que va al municipio se puede rastrear hasta su dato de origen. Y mejora la experiencia, porque el soporte ve el estado real del vehículo. <span class="src">[C.1.1 · C.2]</span></p>
+    <p data-f="1">Un ejemplo del caso: el técnico de taller contaba que un scooter descargado volvía a la calle porque en la app seguía figurando «Disponible». Con el SIOFS esa unidad queda bloqueada sola. En el mapa ven el escenario objetivo: las no aptas salen de la oferta, las cuadrillas llegan antes del pico, aparecen los dos hubs piloto y el primer utilitario eléctrico, y el medidor llega al 85 %. Es una propuesta: todavía no está implementada. Cómo es la solución, lo muestra [E5]. <span class="src">[A.7.4 · C.3 T14–T15]</span></p>
+  </aside>
+</section>
+
+<!-- ======================= 07 · LA SOLUCIÓN (E5) ======================= -->
+<section class="slide" data-id="solucion" data-num="7" data-parte="3" data-layout="escenario" data-escena="fondo" data-min="1.25" data-frags="1" data-title="Funcionalidades de la solución" data-who="E5">
+  <div class="stage">
+    <div class="kicker rv"><b>PV1 · SIOFS</b> · desarrollo a medida tercerizado</div>
+    <h2 class="h1 rv" style="margin-bottom:2.6rem">Ocho módulos sobre un solo dato</h2>
+    <div class="modgrid" id="modgrid">
+      <div class="mod rv" data-fuente="C.1.1 paso 5 · C.2.2"><i data-ic="prohibit"></i><h4>Bloqueo de no aptas</h4><p>&lt; 20 % o falla → «No disponible»</p><span class="ob">O2</span></div>
+      <div class="mod rv" data-fuente="C.1.1 paso 7 · C.2.1"><i data-ic="brain"></i><h4>Motor predictivo</h4><p>demanda por zona y franja: hora, clima, agenda</p><span class="ob">O1</span></div>
+      <div class="mod rv" data-fuente="C.1.2 paso 5 · C.2.3"><i data-ic="path"></i><h4>Ruteo + app de cuadrilla</h4><p>órdenes priorizadas, recorridos entre hubs</p><span class="ob">O3 · O6</span></div>
+      <div class="mod rv" data-fuente="C.1.1 paso 6 · C.2.1 ind. 1.3"><i data-ic="tray-arrow-down"></i><h4>Triage de depósito</h4><p>recarga, reparación o redistribución</p><span class="ob">O1</span></div>
+      <div class="core-band rv" data-fuente="C.1.1 pasos 3 y 4 · C.5"><i data-ic="database"></i><div><b>Estado maestro del vehículo</b><span>ubicación · batería · taller · reclamo — integrados por API</span></div></div>
+      <div class="mod rv" data-fuente="C.1.3 paso 5 · C.2.7"><i data-ic="polygon"></i><h4>Geofencing al cierre</h4><p>zona permitida y retiro de inmovilizadas</p><span class="ob">O7</span></div>
+      <div class="mod rv" data-fuente="C.1.1 paso 9 · C.2.5"><i data-ic="headset"></i><h4>Soporte con telemetría</h4><p>reclamos con evidencia del vehículo</p><span class="ob">O4 · O5</span></div>
+      <div class="mod rv" data-fuente="C.1.1 paso 10 · C.2.6"><i data-ic="broadcast"></i><h4>Tableros y canal municipal</h4><p>disponibilidad, huella, vía pública</p><span class="ob">O6 · O7</span></div>
+      <div class="mod rv" data-fuente="C.1.1 paso 8 · C.2.1 ind. 1.2"><i data-ic="user-focus"></i><h4>Tablero de excepciones</h4><p>el supervisor ve solo lo que el sistema no resuelve</p><span class="ob">O1</span></div>
+    </div>
+    <div class="smline frag" data-f="1" style="margin-top:2.4rem">Cada objetivo específico queda habilitado por una funcionalidad concreta</div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Gracias. La solución es el SIOFS, un sistema que desarrolla a medida un equipo externo. Su base es el estado maestro del vehículo: un único registro con ubicación, batería, estado de taller y reclamo, que se alimenta por integración con los sistemas que hoy están aislados. Sobre esa base corren ocho módulos: el bloqueo automático de unidades no aptas; el motor predictivo de demanda por zona y franja; el ruteo dinámico con la app de cuadrilla; el triage del depósito; el geofencing al cierre; el soporte con telemetría; los tableros con el canal al municipio; y el tablero de excepciones del supervisor. <span class="src">[C.1.1 · C.2]</span></p>
+    <p data-f="1">Lo importante: ninguna funcionalidad está suelta, cada una habilita un objetivo. El bloqueo, los viajes no concretados; la predicción y el triage, la disponibilidad; el ruteo, el costo y la huella; el geofencing, los reclamos vecinales. <span class="src">[C.7.4]</span></p>
+  </aside>
+</section>
+
+<!-- ======================= 08 · ROLES (E5) ======================= -->
+<section class="slide" data-id="roles" data-num="8" data-parte="3" data-layout="escenario" data-escena="fondo" data-min="1" data-title="Roles de usuario" data-who="E5">
+  <div class="stage">
+    <h2 class="h1 rv" style="margin-bottom:0">Quién usa el SIOFS y qué cambia para cada rol</h2>
+    <div class="radial roles rv" id="radial">
+      <svg class="links" id="radialLinks" aria-hidden="true"></svg>
+      <div class="core">SIOFS</div>
+      <div class="stk" data-k="1" data-fuente="C.2.2 ind. 2.1"><h4><i data-ic="user"></i>Usuario</h4><p>solo ve unidades aptas y cierra en zona permitida</p><p class="dv">app del usuario · se modifica</p></div>
+      <div class="stk hl" data-k="2" data-fuente="C.1.1 paso 8"><h4><i data-ic="user-focus"></i>Supervisor de monitoreo</h4><p>deja de asignar rutas «a ojo»: gestiona excepciones</p><p class="dv">tablero predictivo</p></div>
+      <div class="stk" data-k="3" data-fuente="C.2.1 ind. 1.3"><h4><i data-ic="van"></i>Cuadrilla</h4><p>recibe la ruta priorizada en el celular</p><p class="dv">app de cuadrilla · nueva</p></div>
+      <div class="stk" data-k="4" data-fuente="C.2.2 ind. 2.2"><h4><i data-ic="wrench"></i>Taller y depósito</h4><p>registra en el momento; recibe todo clasificado</p><p class="dv">terminal en tablet · nueva</p></div>
+      <div class="stk" data-k="5" data-fuente="C.2.5 ind. 4.2"><h4><i data-ic="headset"></i>Customer Success</h4><p>resuelve con la telemetría a la vista</p><p class="dv">gestión de reclamos en la nube</p></div>
+      <div class="stk" data-k="6" data-fuente="C.2.6 · C.2.7"><h4><i data-ic="bank"></i>Municipio</h4><p>recibe indicadores auditables, envía denuncias</p><p class="dv">canal de datos</p></div>
+      <div class="stk" data-k="7" data-fuente="C.1.2 · C.2.3"><h4><i data-ic="chart-line-up"></i>Dirección y Finanzas</h4><p>costo logístico real por zona y viaje</p><p class="dv">tableros / BI</p></div>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">¿Quién interactúa con el sistema? El usuario, desde la app de siempre, que ahora solo le muestra unidades aptas. El supervisor de monitoreo, que es el rol que más cambia: deja de calcular rutas a ojo y de llamar por teléfono, y pasa a gestionar excepciones sobre un tablero predictivo. La cuadrilla recibe la ruta priorizada en el celular. El técnico registra en el momento, en una tablet, y recibe las unidades ya clasificadas. Customer Success responde con la telemetría a la vista. El municipio recibe sus indicadores y nos envía las denuncias por el mismo canal. Y Dirección y Finanzas ven el costo logístico real por zona. Cómo se conecta todo esto, lo cuenta [E6]. <span class="src">[C.1.1 · C.2]</span></p>
+  </aside>
+</section>
+
+<!-- ======================= 09 · ARQUITECTURA IT (E6) ======================= -->
+<section class="slide" data-id="arquitectura" data-num="9" data-parte="3" data-layout="escenario" data-escena="fondo" data-min="1.75" data-frags="4" data-title="Infraestructura IT" data-who="E6">
+  <div class="stage">
+    <h2 class="h1 rv" style="margin-bottom:2rem">Arquitectura IT: cómo viaja un dato</h2>
+    <div class="arch" id="arch">
+      <svg class="awires" id="awires" aria-hidden="true"></svg>
+      <div class="acol a-src">
+        <div class="acap">En la calle y en el depósito</div>
+        <div class="anode" id="n-iot" data-fuente="C.2.1 · A.1"><i data-ic="scooter"></i><div><b>Telemetría IoT</b><span>1.550 unidades · ya existe</span></div></div>
+        <div class="anode" id="n-app" data-fuente="C.2.2 ind. 2.1"><i data-ic="device-mobile"></i><div><b>App del usuario</b><span>ya existe · se modifica</span></div></div>
+        <div class="anode" id="n-cua" data-fuente="C.2.1 ind. 1.3"><i data-ic="device-mobile-camera"></i><div><b>App de cuadrilla</b><span>nueva · en celulares</span></div></div>
+        <div class="anode" id="n-dep" data-fuente="C.2.1 ind. 1.3"><i data-ic="device-tablet"></i><div><b>Terminal de depósito</b><span>nueva · en tablets</span></div></div>
+        <div class="anode" id="n-gps" data-fuente="C.2.3 ind. 3.2"><i data-ic="navigation-arrow"></i><div><b>GPS de utilitarios</b><span>nuevo · rastreo vehicular</span></div></div>
+      </div>
+      <div class="acol a-int frag" data-f="1">
+        <div class="acap">Integración</div>
+        <div class="anode tall" id="n-int" data-fuente="C.1.1 recursos"><i data-ic="plugs-connected"></i><div><b>Plataforma de integración</b><span>API gateway · bus de eventos</span><span class="mini">sobre la infraestructura existente</span></div></div>
+      </div>
+      <div class="acol a-core frag" data-f="1">
+        <div class="acap">Núcleo SIOFS · nube</div>
+        <div class="acore" id="n-core" data-fuente="C.1.1 · C.2">
+          <div class="cbox" id="n-em"><i data-ic="database"></i><div><b>Estado maestro del vehículo</b><span>ubicación · batería · taller · reclamo</span></div></div>
+          <div class="cbox" id="n-rules"><i data-ic="list-checks"></i><div><b>Motor de reglas</b><span>RN-01 · RN-03 · RN-06</span></div></div>
+          <div class="cbox" id="n-mod"><i data-ic="squares-four"></i><div><b>Módulos</b><span>bloqueo · triage · ruteo · geofencing · excepciones</span></div></div>
+        </div>
+      </div>
+      <div class="acol a-out frag" data-f="2">
+        <div class="acap">Servicios conectados</div>
+        <div class="anode sm" id="n-pred" data-fuente="C.2.1 ind. 1.2 · C.3 C1"><i data-ic="brain"></i><div><b>Motor predictivo IoT/IA</b><span>servicio contratado</span></div></div>
+        <div class="anode sm" id="n-rec" data-fuente="C.2.5 ind. 4.2"><i data-ic="chats-circle"></i><div><b>Gestión de reclamos</b><span>licencia en la nube</span></div></div>
+        <div class="anode sm" id="n-pay" data-fuente="C.2.3 · C.2.6"><i data-ic="credit-card"></i><div><b>Pasarela de pagos y contable</b><span>ya existen · por API</span></div></div>
+        <div class="acap" style="margin-top:1.6rem">Salidas</div>
+        <div class="anode sm o" id="n-bi" data-fuente="C.1.1 recursos"><i data-ic="presentation-chart"></i><div><b>Tableros / BI</b><span>operación, dirección, finanzas</span></div></div>
+        <div class="anode sm o" id="n-mun" data-fuente="C.2.6 ind. 6.2 · C.2.7"><i data-ic="bank"></i><div><b>Canal con el municipio</b><span>indicadores ↔ denuncias</span></div></div>
+      </div>
+    </div>
+    <div class="aband frag" data-f="3">
+      <span data-fuente="C.1.1 recursos"><i data-ic="cloud"></i>Licencias cloud</span>
+      <span data-fuente="supuesto"><i data-ic="hard-drives"></i>Base operativa + histórico para analítica</span>
+      <span data-fuente="supuesto"><i data-ic="cell-signal-full"></i>Red celular para unidades y dispositivos</span>
+      <span data-fuente="C.1.1 recursos · C.6"><i data-ic="shield-check"></i>Acceso por rol · Ley 25.326</span>
+    </div>
+    <div class="trip frag" data-f="4" id="trip" data-fuente="C.2.2 ind. 2.2 · RN-01">
+      <div class="tt">Recorrido de un dato</div>
+      <ol><li>Un scooter cae al <b>18 %</b> de batería</li><li>La telemetría envía el evento</li><li>RN-01 lo pasa a <b>«No disponible»</b></li><li>La app deja de ofrecerlo · <b>&lt; 2 min</b></li></ol>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Gracias. Así se arma por dentro. En la calle y en el depósito están las fuentes: la telemetría de las 1.550 unidades, la app del usuario, la nueva app de cuadrilla en celulares, la terminal del depósito en tablets y el GPS de los utilitarios. <span class="src">[C.2]</span></p>
+    <p data-f="1">Todo entra por una plataforma de integración —un API gateway con bus de eventos— montada sobre la infraestructura que ya existe. Del otro lado está el núcleo del SIOFS: el estado maestro del vehículo, el motor de reglas que ejecuta RN-01, RN-03 y RN-06, y los módulos. <span class="src">[C.1.1 recursos]</span></p>
+    <p data-f="2">El núcleo se conecta con servicios contratados —el motor predictivo y la herramienta de reclamos en la nube— y con lo que ya existe: la pasarela de pagos y el sistema contable. Las salidas son los tableros y el canal de datos con el municipio. <span class="src">[C.2]</span></p>
+    <p data-f="3">Como infraestructura: licencias cloud, una base operativa y otra histórica para la analítica, conexión celular para unidades y dispositivos, y acceso por roles, con la protección de la geolocalización que exige la Ley 25.326. <span class="src">[C.1.1 · supuestos: base histórica y red celular]</span></p>
+    <p data-f="4">Un ejemplo: un scooter cae al 18 % de batería. La telemetría lo informa, la regla RN-01 lo pasa a «No disponible» y la app deja de ofrecerlo, todo en menos de dos minutos. La arquitectura hace que el proceso sea sostenible, medible y escalable. <span class="src">[C.2.2 ind. 2.2]</span></p>
+  </aside>
+</section>
+
+<!-- ======================= 10 · ANTES / DESPUÉS (E6) ======================= -->
+<section class="slide" data-id="rediseno" data-num="10" data-parte="3" data-layout="escenario" data-escena="fondo" data-min="1.25" data-frags="6" data-title="Diseño del nuevo proceso" data-who="E6">
+  <div class="stage">
+    <h2 class="h1 rv" style="margin-bottom:2rem">Cómo cambia el proceso</h2>
+    <div class="trf-h rv"><span>Antes</span><span></span><span>Después</span></div>
+    <div class="trfs">
+      <div class="trf step rv" data-f="1" data-fuente="C.1.1 pasos 1 y 7 · C.5 T29–T31"><div class="bef">Reporte cada 4 h, consulta y rutas «a ojo» (T29–T31)</div><i data-ic="arrow-right"></i><div class="aft">Priorización automática con predicción por zona y franja</div></div>
+      <div class="trf step rv" data-f="2" data-fuente="C.1.2 paso 5"><div class="bef">Avisos por teléfono, radio o WhatsApp</div><i data-ic="arrow-right"></i><div class="aft">Ruta optimizada en la app de cuadrilla, entre hubs</div></div>
+      <div class="trf step rv" data-f="3" data-fuente="A.7.4 · C.1.1 paso 5"><div class="bef">Unidad descargada que sigue «Disponible»</div><i data-ic="arrow-right"></i><div class="aft">Bloqueo automático: &lt; 20 % o falla (RN-01)</div></div>
+      <div class="trf step rv" data-f="4" data-fuente="A.7.4 · C.1.1 pasos 4 y 6"><div class="bef">Todo mezclado al taller; cuaderno → Excel</div><i data-ic="arrow-right"></i><div class="aft">Triage previo y registro en el momento</div></div>
+      <div class="trf step rv" data-f="5" data-fuente="C.1.3 paso 5 · C.2.7 ind. 7.2"><div class="bef">La unidad queda en cualquier vereda</div><i data-ic="arrow-right"></i><div class="aft">Cierre validado por geofencing (RN-03)</div></div>
+      <div class="trf step rv" data-f="6" data-fuente="A.7.1 · C.1.1 paso 10"><div class="bef">Huella en Excel estimado a mano</div><i data-ic="arrow-right"></i><div class="aft">Indicadores automáticos y auditables</div></div>
+    </div>
+    <div class="trf-foot rv">
+      <span data-fuente="C.1.1 paso 8"><i data-ic="user-focus"></i>Nuevo rol: supervisor gestor de excepciones</span>
+      <span data-fuente="C.1.1 paso 2"><i data-ic="list-checks"></i>Reglas formalizadas: RN-01 · RN-03 · RN-06</span>
+    </div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">¿Y cómo queda el proceso? Lo vemos en seis cambios. Fíjense que cada uno resuelve un problema que ya conocen.</p>
+    <p data-f="1">El reporte cada cuatro horas y las rutas a ojo desaparecen: la redistribución se prioriza sola, con la predicción por zona y franja. <span class="src">[C.1.1 pasos 1 y 7]</span></p>
+    <p data-f="2">Los avisos por radio o WhatsApp se reemplazan por la ruta optimizada en la app de la cuadrilla. <span class="src">[C.1.2 paso 5]</span></p>
+    <p data-f="3">La unidad descargada que seguía figurando disponible ahora se bloquea sola. <span class="src">[C.1.1 paso 5]</span></p>
+    <p data-f="4">El taller deja el cuaderno y el Excel: registra en el momento y recibe las unidades ya clasificadas. <span class="src">[C.1.1 pasos 4 y 6]</span></p>
+    <p data-f="5">El viaje solo cierra en zona permitida. <span class="src">[C.1.3 paso 5]</span></p>
+    <p data-f="6">Y la huella deja de estimarse a mano: sale automática y auditable. Cambia también un rol: el supervisor pasa a gestionar excepciones. Este nuevo proceso no es posible sin la herramienta. Cómo lo implementamos, lo cuenta [E7]. <span class="src">[C.1.1 pasos 8 y 10]</span></p>
+  </aside>
+</section>
+
+<!-- ======================= 11 · PLAN POR ETAPAS (E7) ======================= -->
+<section class="slide" data-id="plan" data-num="11" data-parte="4" data-layout="escenario" data-escena="fondo" data-min="1.5" data-frags="6" data-title="Plan de implementación" data-who="E7">
+  <div class="stage">
+    <div class="kicker rv"><b>Plan de implementación</b> · resumen del Gantt (31 tareas)</div>
+    <h2 class="h1 rv" style="margin-bottom:2.4rem">Seis etapas en doce meses</h2>
+    <div class="gantt rv" id="gantt" data-fuente="C.3 · C.4"></div>
+    <div class="gdet" id="gdet"></div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Gracias. El plan dura doce meses y está organizado en seis etapas, cada una cerrada por un hito de control. Lo mostramos resumido: el detalle completo tiene 31 tareas. <span class="src">[C.3 · C.4]</span></p>
+    <p data-f="1">En el primer mes preparamos: el equipo y el presupuesto, el proceso TO-BE con sus reglas, la línea de base de los indicadores y el método de cálculo ambiental acordado con el municipio. <span class="src">[C.3 T1–T4, C1]</span></p>
+    <p data-f="2">En los meses dos y tres se diseña e integra el SIOFS: el modelo de datos, la integración por API y los módulos. <span class="src">[C.3 T5–T12, C2]</span></p>
+    <p data-f="3">En el mes cuatro, el piloto: un depósito y dos zonas críticas, la universitaria y la bancaria, con dos hubs y el primer utilitario eléctrico. Termina en una decisión GO / NO-GO. <span class="src">[C.3 T13–T18, C3]</span></p>
+    <p data-f="4">Con luz verde, en los meses cinco y seis desplegamos sobre toda la flota y damos de baja el cuaderno y el reporte cada cuatro horas. Ahí tiene que estar la meta de menos del 2 % de viajes fallidos. <span class="src">[C.3 T19–T24, C4]</span></p>
+    <p data-f="5">Entre el seis y el ocho consolidamos: hubs restantes, primera tanda de utilitarios eléctricos y el expediente para renovar la licencia, con evidencia auditable. <span class="src">[C.3 T25–T28, C5]</span></p>
+    <p data-f="6">Y del nueve al doce, evaluación y estandarización: monitoreo quincenal, manual de procesos y la meta de costo logístico. <span class="src">[C.3 T29–T31]</span></p>
+  </aside>
+</section>
+
+<!-- ======================= 12 · HITOS Y RECURSOS (E7) ======================= -->
+<section class="slide" data-id="recursos" data-num="12" data-parte="4" data-layout="escenario" data-escena="fondo" data-min="1" data-frags="2" data-title="Cronograma y recursos" data-who="E7">
+  <div class="stage">
+    <h2 class="h1 rv" style="margin-bottom:2.4rem">Hitos, recursos y dependencias</h2>
+    <div class="hr">
+      <div class="hitos">
+        <div class="hi rv" data-fuente="C.3 HITO 1"><span class="m">M1</span><span class="d"></span><span class="t">TO-BE aprobado, línea de base y método acordado</span></div>
+        <div class="hi rv" data-fuente="C.3 HITO 2"><span class="m">M3</span><span class="d"></span><span class="t">SIOFS integrado y probado</span></div>
+        <div class="hi k rv" data-fuente="C.3 HITO 3"><span class="m">M4</span><span class="d"></span><span class="t">Piloto auditado · <b>GO / NO-GO</b></span></div>
+        <div class="hi rv" data-fuente="C.3 HITO 4"><span class="m">M6</span><span class="d"></span><span class="t">100 % sobre SIOFS · no concretados &lt; 2 %</span></div>
+        <div class="hi k rv" data-fuente="C.3 HITO 5"><span class="m">M8</span><span class="d"></span><span class="t"><b>Licencia renovada</b> · ≥ 85 % · −25 % huella · −50 % reclamos</span></div>
+        <div class="hi rv" data-fuente="C.3 HITO 6"><span class="m">M12</span><span class="d"></span><span class="t">Costo logístico &lt; 20 % · proceso estandarizado</span></div>
+      </div>
+      <div class="recs">
+        <div class="rc rv" data-fuente="C.1.1 · C.6 nota"><h4><i data-ic="users-three"></i>Humanos</h4><p>Ingeniero de Procesos (líder) · IT (7) especifica y controla · escuadra externa desarrolla · proveedor IoT/IA · Operaciones (22)</p></div>
+        <div class="rc rv" data-fuente="C.3 C1–C5"><h4><i data-ic="shopping-cart"></i>Compras (5)</h4><p>proveedor predictivo y cloud · ruteo, telemetría y BI · hubs, utilitario eléctrico y GPS · QR para 1.550 unidades · resto de hubs y tanda eléctrica</p></div>
+        <div class="rc rv" data-fuente="C.1.1 · C.1.2 · C.1.3 inversión"><h4><i data-ic="coins"></i>Económicos</h4><p>presupuesto aprobado por Dirección · capital para utilitarios eléctricos · turnos adicionales en pico</p></div>
+      </div>
+    </div>
+    <div class="deps frag" data-f="1" data-fuente="C.3 dependencias">
+      <span class="dt">Dependencias críticas</span>
+      <span>integración por API (T6) <i data-ic="arrow-right"></i> bloqueo, triage, soporte y tableros</span>
+      <span>proveedor predictivo (C1) <i data-ic="arrow-right"></i> motor de demanda (T9)</span>
+      <span>piloto auditado <i data-ic="arrow-right"></i> despliegue total</span>
+    </div>
+    <div class="smline frag" data-f="2" style="margin-top:1.6rem">Un plan viable, controlado y alineado con los recursos</div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Los seis hitos son nuestros puntos de control, y dos son críticos: el GO / NO-GO del mes cuatro y el mes ocho, cuando presentamos la renovación de la licencia con las metas cumplidas. Para llegar necesitamos recursos humanos —un ingeniero de procesos como líder, el área de IT que especifica y controla, y una escuadra externa que desarrolla, porque las siete personas de IT están abocadas al servicio actual—, cinco compras, del proveedor predictivo a los utilitarios eléctricos, y el presupuesto que aprueba Dirección. <span class="src">[C.3 · C.6 nota]</span></p>
+    <p data-f="1">Hay tres dependencias críticas: sin la integración por API no hay bloqueo ni tableros; sin el proveedor no hay predicción; y sin el piloto auditado no se despliega. <span class="src">[C.3]</span></p>
+    <p data-f="2">El plan asegura una implementación viable, controlada y alineada con los recursos. Cierra [E8].</p>
+  </aside>
+</section>
+
+<!-- ======================= 13 · INFORMACIÓN PARA DECIDIR (E8) ======================= -->
+<section class="slide" data-id="tablero" data-num="13" data-parte="4" data-layout="escenario" data-escena="fondo" data-min="1.25" data-frags="2" data-title="Información para la toma de decisiones" data-who="E8">
+  <div class="stage">
+    <h2 class="h1 rv" style="margin-bottom:2rem">Información para decidir</h2>
+    <div class="dashw">
+      <div class="dash rv" id="dash" data-fuente="C.2"></div>
+      <div class="dside">
+        <div class="freq rv" data-fuente="C.2 · C.1.3 paso 8">
+          <h4>Cada cuánto</h4>
+          <div><b>15 min</b>disponibilidad por zona</div>
+          <div><b>diario</b>unidades no aptas ofrecidas</div>
+          <div><b>quincenal</b>revisión de KPI por zona</div>
+          <div><b>mensual</b>costo, huella, retención</div>
+          <div><b>acordado</b>reporte al municipio</div>
+        </div>
+        <div class="decs frag" data-f="1" data-fuente="C.1.3 · C.3 HITO 3 · T28">
+          <h4>Qué decisiones habilita</h4>
+          <div>asignar cuadrillas y turnos por franja</div>
+          <div>recalibrar el stock mínimo</div>
+          <div>GO / NO-GO del despliegue</div>
+          <div>priorizar hubs y eléctricos</div>
+          <div>renovar la licencia con evidencia</div>
+        </div>
+      </div>
+    </div>
+    <div class="smline frag" data-f="2" style="margin-top:1.6rem">La información convierte al proceso en un sistema gestionable, basado en evidencia</div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Gracias. El nuevo proceso genera información que hoy no existe. Este es el tablero del SIOFS: disponibilidad por zona crítica contra la línea del 85 %, viajes no concretados, tiempo de bloqueo de unidades no aptas, costo logístico y huella por viaje. Los valores son una proyección ilustrativa, de la línea de base a la meta. La información llega con distinta frecuencia: la disponibilidad, cada quince minutos; el control de unidades no aptas, todos los días; la revisión por zona, cada quince días; costo, huella y retención, cada mes; y al municipio, con la periodicidad que se acuerde. <span class="src">[C.2]</span></p>
+    <p data-f="1">¿Qué decisiones habilita? Asignar cuadrillas y turnos por franja, recalibrar el stock mínimo, decidir el GO / NO-GO, priorizar la inversión en hubs y eléctricos, y renovar la licencia con evidencia. <span class="src">[C.1.3 · C.3]</span></p>
+    <p data-f="2">La información convierte al proceso en un sistema gestionable, orientado a decisiones basadas en evidencia.</p>
+  </aside>
+</section>
+
+<!-- ======================= 14 · CIERRE (E8) ======================= -->
+<section class="slide" data-id="cierre" data-num="14" data-parte="5" data-layout="cierre" data-escena="ambiente" data-min="1" data-frags="2" data-title="Cierre" data-who="E8">
+  <div class="cover syn">
+    <div class="kicker rv"><b>En síntesis</b></div>
+    <div class="synl rv"><span>Qué</span>transformamos cuatro puntos del proceso core</div>
+    <div class="synl rv"><span>Cómo</span>SIOFS, electrificación con hubs y reposición preventiva</div>
+    <div class="synl rv"><span>Para qué</span>≥ 85 % de disponibilidad, &lt; 2 % de viajes fallidos y la licencia renovada</div>
+    <div class="idea frag" data-f="1">La tecnología es el eje que hace posible la mejora del proceso</div>
+    <div class="thx frag" data-f="2"><span class="thanks">Gracias</span><span class="q">¿Preguntas?</span></div>
+  </div>
+  <aside class="nota">
+    <p data-f="0">Para cerrar: transformamos cuatro puntos del proceso core —qué unidades se ofrecen, cómo se cierra el viaje, cómo se recupera la unidad y cómo se redistribuye—. Lo hacemos con tres propuestas: el SIOFS, la electrificación con hubs y la reposición preventiva. Y lo medimos contra metas concretas: 85 % de disponibilidad, menos del 2 % de viajes fallidos, menos del 20 % de costo logístico y la licencia renovada. <span class="src">[C.1 · C.2]</span></p>
+    <p data-f="1">La tecnología no es un complemento: es el eje que hace posible la mejora. Y mejorar un proceso no es solo optimizar tareas: es repensar cómo la organización genera valor apoyándose en tecnología, información y buenas prácticas.</p>
+    <p data-f="2">Muchas gracias. ¿Preguntas?</p>
+  </aside>
+</section>
+
+</main>
