@@ -10,6 +10,10 @@ de movilidad urbana»**.
 | Archivo | Qué es |
 |---|---|
 | `presentacion-emove.html` | **La presentación (v2).** Un solo archivo (HTML + CSS + JS), sin backend ni build: se abre con doble clic y funciona sin internet (solo usa Google Fonts si hay conexión). Tema claro, mapa de Córdoba estilo Google Maps dibujado con código, BPMN redibujado en SVG, 21 diapositivas + 5 anexos, 19 minutos planificados. |
+| `presentacion-exposicion-2.html` | **La presentación de la Exposición 2** (la mejora: Entrega 4). 15 diapositivas, 19 minutos, mismo motor y mapa que la v2. Fuentes y scripts de armado en `fuentes/exposicion-2/`. |
+| `GUION_EXPOSICION_2.docx` | Guion de la Exposición 2 por expositor, diapositiva y paso (Arial 12), con preguntas probables. |
+| `FUENTES_EXPOSICION_2.md` | De dónde sale cada dato de la Exposición 2 y qué se supuso donde el tablero no informaba. |
+| `LINEAMIENTOS_EXPOSICION_2.md` | Lineamientos de la cátedra para la Exposición 2 (texto del PDF de `referencias/`). |
 | `FUENTES.md` | Cada número visible, en qué diapositiva aparece y de qué sección del contexto sale. |
 | `PENDIENTES.md` | Decisiones ante ambigüedades, propuestas de recorte de tiempo y de palabras, y qué probar en el aula. |
 | `CONTEXTO_E-MOVE.md` | Base de conocimiento del caso: única fuente de contenido (A = caso de la cátedra, B = Miro del equipo). |
