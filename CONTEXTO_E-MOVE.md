@@ -61,6 +61,7 @@ version_anterior: "E-MOVE_KNOWLEDGE_BASE_v1_integrada.md (versión integrada con
 - [C.4 Diagrama de Gantt](#c4)
 - [C.5 Convenciones y glosario de la Matriz 4](#c5)
 - [C.6 Cuadro 1 — versión anterior (reemplazada)](#c6)
+- [C.7 Documento consolidado de la Matriz 4 (Markdown del equipo)](#c7)
 
 ---
 
@@ -981,7 +982,7 @@ Encabezado: «2 RESULTADOS DE LA MEJORA. ¿Cómo medimos que la mejora funcionó
 
 Columnas: OBJETIVO DE LA MEJORA (SMART) — ¿Qué impacto específico se busca lograr en el proceso? · INDICADOR/ES — ¿Cómo y con qué fórmula se va a medir el éxito? · Origen o Fuente de los Datos — ¿De qué evento/registro primario surge la información para construir el indicador?
 
-Las filas están en este orden en el tablero: O1, O2, O3, O5, O4, O6, O7. Ojo: acá «O» es **Objetivo**, no Oportunidad (ver C.5).
+Las filas están en este orden en el tablero: O1, O2, O3, O5, O4, O6, O7. Ojo: acá «O» es **Objetivo**, no Oportunidad (ver C.5). En el tablero, cada celda de la columna de indicadores empieza con un rótulo «Para O1», «Para O2», etc. (en O1: «Para O1 - Ind. 1.1 …»); acá se omite porque el rótulo ya está en el título de cada objetivo.
 
 Índice de objetivos e indicadores (reordenado del cuadro, sin datos nuevos):
 
@@ -1165,7 +1166,7 @@ Las filas están en este orden en el tablero: O1, O2, O3, O5, O4, O6, O7. Ojo: a
 
 ### C.2.8 Comentarios del docente sobre el Cuadro 2 (todos respondidos)
 
-| Comentario (Germán, 2026-11-03) | Respuesta del equipo (2026-11-06) |
+| Comentario (Germán, 2026-11-03) | Respuesta (Salvador Matos, 2026-11-06) |
 |---|---|
 | «de dónde obtienen este dato?» | Resuelto |
 | «este dato de dónde se obtiene?» | Resuelto |
@@ -1369,7 +1370,7 @@ En esta versión el cuadro tenía siete filas, que su propio texto llama «agrup
 - Recursos críticos: Tecnológicos e infraestructura: reacondicionamiento de los tres depósitos con áreas señalizadas por categoría, cargadores concentrados y puesto de registro de ingreso. Recursos humanos: es la agrupación con menor intervención externa. Operaciones (22) con jefes de depósito y técnicos, cuadrillas para el registro de motivo en el retiro, Compras y Abastecimiento (3) para señalización y cargadores, Recursos Humanos (2) para la capacitación e ingeniero de procesos para la distribución física. Inversión: obra menor de reacondicionamiento en los tres depósitos, señalización, cargadores y terminales de registro de ingreso. Es la única agrupación sin honorarios de escuadra externa. (En el tablero la línea «Inversión» aparece dos veces; la primera dice: «obra menor en los tres depósitos, señalización, cargadores y terminales».)
 
 **5. Cierre de viaje con validación de zona permitida.**
-- Qué vamos a hacer: Acordar con el municipio el polígono georreferenciado de zonas habilitadas de estacionamiento, junto con el procedimiento y la frecuencia con que se actualiza, de modo que la validación opere sobre un límite consensuado entre ambas partes. Formalizar en el reglamento operativo la regla de cierre, estableciendo que el viaje continúa facturándose hasta que la unidad quede en zona permitida, y definir el aviso que recibe el usuario antes de que eso ocurra, para que la regla corrija la conducta y no solo la penalice. Definir el circuito de retiro de unidades inmovilizadas, fijando a partir de cuántas horas sin movimiento en vía pública una unidad se marca para retiro y cómo esa orden se incorpora a la planificación de la cuadrilla. Acordar con el municipio el canal de comunicación y el formato en la que se contaran las denuncias vecinales por obstrucción, nosotros proponemos agruparlas georreferencialmente, estableciendo una base de información para poder atacar y reducir el 50% identificando las zonas reincidentes.
+- Qué vamos a hacer: Acordar con el municipio el polígono georreferenciado de zonas habilitadas de estacionamiento, junto con el procedimiento y la frecuencia con que se actualiza, de modo que la validación opere sobre un límite consensuado entre ambas partes. Formalizar en el reglamento operativo la regla de cierre, estableciendo que el viaje continúa facturándose hasta que la unidad quede en zona permitida, y definir el aviso que recibe el usuario antes de que eso ocurra, para que la regla corrija la conducta y no solo la penalice. Definir el circuito de retiro de unidades inmovilizadas, fijando a partir de cuántas horas sin movimiento en vía pública una unidad se marca para retiro y cómo esa orden se incorpora a la planificación de la cuadrilla. Acordar con el municipio el canal de comunicación y el formato en la que se contaran las denuncias vecinales por obstrucción, nosotros proponemos agruparlas georreferencialmente, estableciendo una base de informacíón para poder atacar y reducir el 50% identificando las zonas reincidentes.
 - Recursos críticos: Tecnológicos e infraestructura: módulo de geofencing, capa cartográfica de zonas habilitadas provista por el municipio, detección de unidades inmovilizadas y canal de denuncias georreferenciadas. Recursos humanos: Comercial y Alianzas (5), con la Directora de Alianzas y Gestión Regulatoria al frente, siendo el municipio la contraparte crítica. Tecnología e IT (7) controla el geofencing que ejecuta la escuadra, cuadrillas de Operaciones (22) para el retiro y asesoría legal externa para la cláusula de facturación continuada. Inversión: honorarios de la escuadra por el módulo de geofencing y la notificación al usuario, honorarios de la asesoría legal por la cláusula de facturación continuada, eventual costo de la capa cartográfica y horas de especificación y control de IT.
 
 **6. Indicadores automáticos y reporte auditable al municipio.**
@@ -1409,3 +1410,63 @@ En esta versión el cuadro tenía siete filas, que su propio texto llama «agrup
 - «cómo será?»
 - «hay que comprarlos? dónde está contemplado?»
 - «y esta actividad, dónde esta contemplada en la columna izquierda?»
+
+
+<a id="c7"></a>
+## C.7 Documento consolidado de la Matriz 4 (Markdown del equipo)
+
+Fuente: `referencias/matriz4-documento-consolidado.md` («Rediseño del Proceso CORE `PROC-06` — Gestionar el servicio de movilidad urbana»), recibido el 2026-11-20. Reúne los tres cuadros de la Matriz 4 en un solo documento. Sus secciones 1 y 2 repiten C.1 y C.2 con aclaraciones de redacción: que T29–T31 son actividades «del AS-IS», que O5 en los recursos del PV1 es la «oportunidad O5 del FODA», que la Ley 25.326 es de «protección de datos personales» y que el indicador 1.2 TFA tiene la meta «no explicitada». Lo que agrega y no está en el tablero se copia acá tal cual.
+
+### C.7.1 Encabezado ejecutivo (dos filas)
+
+| Campo | Detalle |
+|---|---|
+| **Horizonte de implementación** | 12 meses (`M1`–`M12`) |
+| **Alcance del documento** | 3 Propuestas de Valor · 29 pasos de implementación · 7 objetivos SMART · 17 indicadores · 31 tareas · 5 compras/contrataciones críticas · 6 hitos de control |
+
+### C.7.2 Vista consolidada por fases
+
+Atención: el documento numera las fases de 1 a 6 y les cambia el nombre; el tablero (C.3) las numera de 0 a 5. Ver C.7.5.
+
+| Fase | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| F1 · Preparación y línea de base | ■ ◆ | | | | | | | | | | | |
+| F2 · Construcción del SIOFS | | ■ | ■ ◆ | | | | | | | | | |
+| F3 · Piloto y GO / NO-GO | | | | ■ ◆ | | | | | | | | |
+| F4 · Despliegue sobre SIOFS | | | | | ■ | ■ ◆ | | | | | | |
+| F5 · Hubs, electrificación y licencia | | | | | | ■ | ■ | ■ ◆ | | | | |
+| F6 · Estabilización y cierre | | | | | | | | | ■ | ■ | ■ | ■ ◆ |
+
+### C.7.3 Resumen de los 6 hitos de control
+
+| Hito | Momento | Criterio de cumplimiento | Objetivos que se verifican |
+|
+
+### C.7.4 Síntesis de trazabilidad (Propuestas de Valor × Objetivos)
+
+**Referencias:** ● impacto directo (la PV ejecuta la palanca que mueve el KPI) · ◐ impacto habilitante o indirecto · — sin impacto directo. Los números indican los KPIs afectados.
+
+| Propuesta de Valor | O1 Disponibilidad | O2 Calidad | O3 Eficiencia | O4 Satisfacción | O5 Fidelización | O6 Sostenibilidad | O7 Espacio público | Tareas y compras del Gantt |
+|---|---|---|---|---|---|---|---|---|
+| **PV1 — SIOFS** | ● 1.1 · 1.2 · 1.3 | ● 2.1 · 2.2 · 2.3 | ◐ 3.2 | ● 4.1 · 4.2 | ● 5.2 | ◐ 6.2 | ◐ 7.2 | `T2`, `T5`–`T9`, `T11`–`T13`, `T16`, `T18`–`T20`, `T23` · `C1`, `C2` |
+| **PV2 — Electrificación y Ruteo Dinámico** | ◐ 1.1 | — | ● 3.1 · 3.2 | — | — | ● 6.1 · 6.2 | — | `T4`, `T10`, `T14`, `T15`, `T25`, `T26` · `C2`, `C3`, `C5` |
+| **PV3 — Saturación Preventiva y Convivencia Urbana** | ● 1.1 | ◐ 2.1 | ◐ (tensión) | ◐ 4.1 | ● 5.1 | — | ● 7.1 · 7.2 · 7.3 | `T17`, `T21`, `T22`, `T24`, `T27`, `T29` · `C4` |
+| **Transversales** | | | | | | | | `T1`, `T3`, `T28`, `T30`, `T31` |
+
+**Lectura de la matriz:**
+- `O1` y `O2` descansan en PV1 (bloqueo automático, predicción y triage), con PV3 como palanca operativa de stock mínimo y reposición antes del pico.
+- `O3` y `O6` dependen de PV2. `O3` es el único objetivo a 12 meses, coherente con la tanda de electrificación (`T26`) y la maduración del ruteo dinámico.
+- `O7` se apoya casi por completo en PV3 (geofencing, canal vecinal con QR y retiro proactivo), con el canal de datos municipal de PV1 como soporte.
+- **Tensión a gestionar:** PV3 suma el costo de turnos adicionales en franjas pico, lo que presiona sobre `O3`. El equilibrio depende de que PV2 reduzca los kilómetros en vacío.
+
+### C.7.5 Diferencias entre el documento y el tablero
+
+El tablero es la versión revisada por el docente (nota «Revisión finalizada» y correcciones resueltas), así que ante una diferencia vale el tablero.
+
+| Tema | Tablero (C.3 y C.4) | Documento (sección 3) |
+|---|---|---|
+| Numeración y nombre de las fases | Fase 0 Preparación y línea de base · Fase 1 Diseño e integración del SIOFS · Fase 2 Piloto · Fase 3 Despliegue total · Fase 4 Consolidación ambiental y regulatoria · Fase 5 Evaluación y estandarización | FASE 1 Preparación, línea de base y acuerdos · FASE 2 Construcción e integración del SIOFS · FASE 3 Piloto y decisión GO / NO-GO · FASE 4 Despliegue y operación 100 % sobre SIOFS · FASE 5 Escalamiento: red de hubs, electrificación y renovación de licencia · FASE 6 Estabilización, estandarización y cierre |
+| Duración de las tareas | En semanas (por ejemplo, T1 = 1, T9 = 6, T26 = 10, T29 = 16) | En meses activos según el Gantt (por ejemplo, T1 = «1 mes», T9 = «2 meses») |
+| T21 (geofencing y canal vecinal con QR) | M5 en la tabla y en el Gantt | M6 |
+| T30 (Manual de Procesos y BPMN TO-BE) | M9 – M10 en la tabla y en el Gantt | M11 – M12 |
+| Texto del HITO 5 | Incluye «retención 80 %» | No la incluye en el texto del hito; sí menciona O5 en el resumen de hitos |
