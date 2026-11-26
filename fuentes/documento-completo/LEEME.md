@@ -37,7 +37,7 @@ node build.js salida.docx                     # 2.ª pasada con el índice
 
 ## Imágenes
 
-`build.js` usa `img/fig1`, `img/fig2` e `img/fig3` (.png o .jpg) si existen; si no, deja el recuadro para pegarlas. Ya está cargada `img/fig1.jpg` (Mapa de Procesos).
+`build.js` usa `img/fig1`, `img/fig2` e `img/fig3` (.png o .jpg) si existen; si no, deja el recuadro para pegarlas. Ya están cargadas `img/fig1.jpg` (Mapa de Procesos) e `img/fig2.png` (BPMN corregido).
 
 Recuadros:
 
