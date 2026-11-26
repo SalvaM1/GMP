@@ -44,3 +44,7 @@ Recuadros:
 1. Mapa de Procesos (Etapa 1).
 2. BPMN corregido (Etapa 2).
 3. Esquema de IT (la Figura 1 del PDF original, que en este documento pasa a ser la Figura 3).
+
+## PDF
+
+`TPI_GMP_E-MOVE_Completo.pdf` se exporta del mismo `.docx` con LibreOffice. Para que pagine igual que Word, Georgia se reemplaza por Gelasio (misma métrica; `npm pack @fontsource/gelasio`, convertida a TTF), con un alias de fontconfig `Georgia → Gelasio`. Arial se reemplaza por Liberation Sans, que también tiene la misma métrica.
