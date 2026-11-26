@@ -1,0 +1,2437 @@
+[
+ {
+  "type": "h1",
+  "text": "Resumen contextual de la entrega",
+  "page": 4
+ },
+ {
+  "type": "p",
+  "text": "E-MOVE opera 1.200 scooters y 350 bicicletas eléctricas en una ciudad de más de un millón de habitantes, con 48 colaboradores, 3 depósitos y unos 9.500 viajes diarios. Su base de usuarios activos creció 60 % en el último año y la operación quedó chica para esa escala.",
+  "page": 4
+ },
+ {
+  "type": "p",
+  "text": "El proceso elegido para la mejora es \"Gestionar el servicio de movilidad urbana\". Va desde que el usuario solicita un vehículo hasta que la unidad, ya recargada, reparada o redistribuida, vuelve a quedar disponible en una zona habilitada.",
+  "page": 4
+ },
+ {
+  "type": "p",
+  "text": "El análisis de las etapas anteriores identificó cuatro causas que explican los malos resultados del proceso:",
+  "page": 4
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Información tardía. El centro de monitoreo emite reportes de ocupación cada 4 horas y el supervisor asigna rutas por estimación manual, por teléfono, radio o WhatsApp.",
+  "page": 4,
+  "bold": 19
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Sistemas aislados. Recargas, reparaciones y reclamos se registran en plataformas separadas; el taller usa cuaderno y Excel.",
+  "page": 4,
+  "bold": 18
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Unidades no aptas ofrecidas como disponibles. Un scooter sin batería o con falla sigue figurando \"Disponible\" en la app.",
+  "page": 4,
+  "bold": 45
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Evidencia ambiental débil. La huella de carbono se informa al municipio en planillas estimadas a mano.",
+  "page": 4,
+  "bold": 26
+ },
+ {
+  "type": "p",
+  "text": "La mejora se organiza en tres propuestas de valor, definidas en la matriz de diseño operativo y factibilidad. En el resto del documento se las identifica con la sigla PV y su número:",
+  "page": 4
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Propuesta de valor 1 (PV1): SIOFS, el Sistema Integrado de Orquestación Inteligente de Flota y Servicio (estrategias DA-1 y FO-1). Integra en una plataforma la telemetría, el taller, los reclamos y la planificación logística, bloquea las unidades no aptas y anticipa la demanda por zona y franja horaria.",
+  "page": 4,
+  "bold": 33
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Propuesta de valor 2 (PV2): electrificación y ruteo dinámico (estrategias DO-1 y DO-2). Reemplaza la búsqueda unidad por unidad por recorridos planificados entre puntos fijos de recarga (hubs) y sustituye progresivamente las camionetas a combustión por utilitarios eléctricos.",
+  "page": 4,
+  "bold": 60
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Propuesta de valor 3 (PV3): saturación preventiva y convivencia urbana (estrategias FA-1 y FA-2). Repone la flota antes del pico según un stock mínimo por zona, valida el estacionamiento al cierre del viaje y abre un canal de reporte para los vecinos.",
+  "page": 4,
+  "bold": 70
+ },
+ {
+  "type": "p",
+  "text": "El SIOFS es el núcleo tecnológico: las otras dos propuestas se apoyan en sus datos, sus prioridades y sus tableros.",
+  "page": 4
+ },
+ {
+  "type": "p",
+  "text": "La mejora tiene tres plazos impuestos por los objetivos de la dirección: 6 meses para los viajes no concretados, 8 meses para la disponibilidad, la satisfacción y la renovación de la licencia municipal, y 12 meses para el costo logístico. Los valores actuales y las metas se detallan en el punto 5.",
+  "page": 4
+ },
+ {
+  "type": "h1",
+  "text": "4. Impacto tecnológico",
+  "page": 5
+ },
+ {
+  "type": "p",
+  "text": "La tecnología es la condición de la mejora: sin datos integrados y en tiempo real, el proceso no puede anticipar la demanda, bloquear unidades no aptas ni demostrar sus resultados ante el municipio. El SIOFS no reemplaza la app, la telemetría ni la pasarela de pagos que E-MOVE ya tiene; las conecta entre sí y con el taller, la logística y la atención al usuario.",
+  "page": 5
+ },
+ {
+  "type": "h2",
+  "text": "4.1.1 Descripción integral de la propuesta tecnológica",
+  "page": 5
+ },
+ {
+  "type": "h3",
+  "text": "Sistemas y herramientas",
+  "page": 5
+ },
+ {
+  "type": "table",
+  "head": [
+   "Componente",
+   "Qué hace",
+   "Situación actual",
+   "Cambio",
+   "Propuesta de valor"
+  ],
+  "rows": [
+   [
+    {
+     "t": "Plataforma SIOFS: integración y modelo único de estados",
+     "b": true
+    },
+    {
+     "t": "Reúne telemetría, viajes, taller, reclamos y logística; mantiene el estado maestro de cada vehículo",
+     "b": false
+    },
+    {
+     "t": "No existe; cada sistema guarda sus datos por separado",
+     "b": false
+    },
+    {
+     "t": "Nuevo: desarrollo a medida tercerizado, integrado por API con lo existente",
+     "b": false
+    },
+    {
+     "t": "PV1",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Telemetría IoT de la flota",
+     "b": true
+    },
+    {
+     "t": "Informa ubicación, batería y estado de cada unidad",
+     "b": false
+    },
+    {
+     "t": "Existe; alimenta un mapa en tiempo real y reportes cada 4 horas",
+     "b": false
+    },
+    {
+     "t": "Se amplía y se consume de forma continua",
+     "b": false
+    },
+    {
+     "t": "PV1",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Motor de analítica predictiva",
+     "b": true
+    },
+    {
+     "t": "Estima la demanda por zona y franja con hora, clima y agenda urbana, y avisa los faltantes",
+     "b": false
+    },
+    {
+     "t": "No existe",
+     "b": false
+    },
+    {
+     "t": "Nuevo: servicio contratado a un proveedor externo de IoT e IA",
+     "b": false
+    },
+    {
+     "t": "PV1",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Módulo de bloqueo automático",
+     "b": true
+    },
+    {
+     "t": "Pasa a \"No disponible\" toda unidad con batería menor al 20 % o falla registrada",
+     "b": false
+    },
+    {
+     "t": "Unidades no aptas figuran \"Disponible\"",
+     "b": false
+    },
+    {
+     "t": "Nuevo",
+     "b": false
+    },
+    {
+     "t": "PV1",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Terminal de registro del depósito (triage)",
+     "b": true
+    },
+    {
+     "t": "Clasifica cada unidad al ingreso y registra recargas y reparaciones",
+     "b": false
+    },
+    {
+     "t": "Cuaderno volcado a Excel al final del día",
+     "b": false
+    },
+    {
+     "t": "Nuevo: módulo del SIOFS en tabletas que se compran",
+     "b": false
+    },
+    {
+     "t": "PV1",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Herramienta de gestión de reclamos",
+     "b": true
+    },
+    {
+     "t": "Muestra cada reclamo con la telemetría del vehículo",
+     "b": false
+    },
+    {
+     "t": "Sistema aislado, respuestas automáticas",
+     "b": false
+    },
+    {
+     "t": "Nueva: licencia en la nube integrada a través del SIOFS",
+     "b": false
+    },
+    {
+     "t": "PV1",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "App del usuario",
+     "b": true
+    },
+    {
+     "t": "Localiza, desbloquea, cierra y cobra el viaje",
+     "b": false
+    },
+    {
+     "t": "Existe",
+     "b": false
+    },
+    {
+     "t": "Se modifica: registra el motivo de cancelación, valida la zona de cierre y suma campaña y referidos",
+     "b": false
+    },
+    {
+     "t": "PV1 y PV3",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Tableros e indicadores",
+     "b": true
+    },
+    {
+     "t": "Presenta los indicadores de la matriz de resultados",
+     "b": false
+    },
+    {
+     "t": "Reportes estáticos y planillas",
+     "b": false
+    },
+    {
+     "t": "Nuevo: herramienta de tableros que se licencia",
+     "b": false
+    },
+    {
+     "t": "PV1",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Canal de datos con el municipio",
+     "b": true
+    },
+    {
+     "t": "Envía indicadores y recibe zonas habilitadas y denuncias vecinales",
+     "b": false
+    },
+    {
+     "t": "Planillas Excel estimadas a mano",
+     "b": false
+    },
+    {
+     "t": "Nuevo",
+     "b": false
+    },
+    {
+     "t": "PV1",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Módulo de ruteo dinámico",
+     "b": true
+    },
+    {
+     "t": "Arma recorridos planificados entre hubs según las prioridades del SIOFS",
+     "b": false
+    },
+    {
+     "t": "El supervisor estima las rutas de forma manual",
+     "b": false
+    },
+    {
+     "t": "Nuevo: licencia de motor de ruteo",
+     "b": false
+    },
+    {
+     "t": "PV2",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "App de cuadrillas",
+     "b": true
+    },
+    {
+     "t": "Entrega la hoja de ruta y registra retiros, cargas y entregas",
+     "b": false
+    },
+    {
+     "t": "Radio, teléfono y WhatsApp",
+     "b": false
+    },
+    {
+     "t": "Nuevo: módulo del SIOFS en celulares que se compran",
+     "b": false
+    },
+    {
+     "t": "PV2",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "GPS de los utilitarios",
+     "b": true
+    },
+    {
+     "t": "Registra los kilómetros reales de cada recorrido",
+     "b": false
+    },
+    {
+     "t": "No existe",
+     "b": false
+    },
+    {
+     "t": "Nuevo: equipos con abono a un servicio de rastreo",
+     "b": false
+    },
+    {
+     "t": "PV2",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Hubs de recarga y utilitarios eléctricos",
+     "b": true
+    },
+    {
+     "t": "Puntos fijos con cargadores y anclajes; vehículos de reparto sin combustión",
+     "b": false
+    },
+    {
+     "t": "Camionetas a diésel, sin puntos fijos",
+     "b": false
+    },
+    {
+     "t": "Nuevo: obra eléctrica y compra o leasing por tandas",
+     "b": false
+    },
+    {
+     "t": "PV2",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Módulo de geocercas y unidades inmovilizadas",
+     "b": true
+    },
+    {
+     "t": "Valida la zona permitida al cierre y detecta unidades sin movimiento",
+     "b": false
+    },
+    {
+     "t": "Nada impide dejar la unidad en cualquier lugar",
+     "b": false
+    },
+    {
+     "t": "Nuevo",
+     "b": false
+    },
+    {
+     "t": "PV3",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Canal vecinal con QR",
+     "b": true
+    },
+    {
+     "t": "Permite a los vecinos reportar una obstrucción desde el QR de la unidad",
+     "b": false
+    },
+    {
+     "t": "Denuncias solo ante el municipio",
+     "b": false
+    },
+    {
+     "t": "Nuevo: adhesivos en las 1.550 unidades",
+     "b": false
+    },
+    {
+     "t": "PV3",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Sistema contable",
+     "b": true
+    },
+    {
+     "t": "Imputa combustible, horas de cuadrilla y mantenimiento",
+     "b": false
+    },
+    {
+     "t": "Existe",
+     "b": false
+    },
+    {
+     "t": "Se agrega un centro de costo de redistribución",
+     "b": false
+    },
+    {
+     "t": "PV1",
+     "b": false
+    }
+   ]
+  ],
+  "widths": [
+   92.24999615624998,
+   116.24999515625001,
+   89.99999624999998,
+   113.99999524999998,
+   58.49999756250003
+  ],
+  "page": 5
+ },
+ {
+  "type": "p",
+  "text": "Referencias: PV1, SIOFS; PV2, electrificación y ruteo dinámico; PV3, saturación preventiva y convivencia urbana.",
+  "page": 6
+ },
+ {
+  "type": "h3",
+  "text": "Funcionalidades básicas",
+  "page": 6
+ },
+ {
+  "type": "li",
+  "list": "num",
+  "text": "Estado único de cada unidad. El sistema mantiene un solo estado por vehículo, con su ubicación, batería, situación de mantenimiento o recarga y reclamo asociado.",
+  "page": 6,
+  "bold": 28
+ },
+ {
+  "type": "li",
+  "list": "num",
+  "text": "Bloqueo automático de unidades no aptas. Una unidad con batería menor al 20 % o con falla registrada pasa a \"No disponible\" sin intervención humana, en menos de 2 minutos desde la detección (regla RN-01).",
+  "page": 6,
+  "bold": 40
+ },
+ {
+  "type": "li",
+  "list": "num",
+  "text": "Predicción de demanda. El motor anticipa cuántas unidades hará falta en cada zona y franja horaria, y emite el aviso antes de que ocurra el faltante.",
+  "page": 6,
+  "bold": 22
+ },
+ {
+  "type": "li",
+  "list": "num",
+  "text": "Priorización automática. Cuando la disponibilidad de una zona cae por debajo del 85 %, el sistema genera la orden de redistribución priorizada (regla RN-06). Reemplaza las actividades de generar el reporte cada 4 horas, consultarlo y asignar rutas de forma manual.",
+  "page": 6,
+  "bold": 24
+ },
+ {
+  "type": "li",
+  "list": "num",
+  "text": "Saturación preventiva. El stock mínimo por zona y franja se carga como parámetro, y la cuadrilla repone antes del inicio del pico.",
+  "page": 6,
+  "bold": 22
+ },
+ {
+  "type": "li",
+  "list": "num",
+  "text": "Ruteo dinámico. El sistema arma la hoja de ruta de cada cuadrilla como un recorrido planificado entre hubs y la envía a la app.",
+  "page": 7,
+  "bold": 15
+ },
+ {
+  "type": "li",
+  "list": "num",
+  "text": "Clasificación al ingreso al depósito. Cada unidad retirada se etiqueta como recarga, reparación o solo redistribución antes de llegar, y el taller prioriza las de retorno más rápido.",
+  "page": 7,
+  "bold": 37
+ },
+ {
+  "type": "li",
+  "list": "num",
+  "text": "Validación de estacionamiento. Al cerrar el viaje, el sistema contrasta la posición con las zonas habilitadas que provee el municipio; fuera de zona, el viaje sigue facturándose (regla RN-03).",
+  "page": 7,
+  "bold": 30
+ },
+ {
+  "type": "li",
+  "list": "num",
+  "text": "Retiro proactivo. Una unidad sin movimiento en vía pública, o reportada por un vecino mediante el QR, dispara el operativo de retiro sin esperar la denuncia.",
+  "page": 7,
+  "bold": 17
+ },
+ {
+  "type": "li",
+  "list": "num",
+  "text": "Atención con evidencia. El agente de soporte ve la batería, la ubicación y las fallas del vehículo en el momento del reclamo.",
+  "page": 7,
+  "bold": 23
+ },
+ {
+  "type": "li",
+  "list": "num",
+  "text": "Indicadores y reporte automáticos. El sistema calcula los indicadores sobre registros fechados y envía al municipio la disponibilidad por zona crítica, la huella por viaje y el estado de las unidades en vía pública.",
+  "page": 7,
+  "bold": 34
+ },
+ {
+  "type": "li",
+  "list": "num",
+  "text": "Control del propio bloqueo. Un control periódico compara el estado publicado de cada unidad con su última telemetría y sus fallas abiertas, para detectar unidades no aptas ofrecidas.",
+  "page": 7,
+  "bold": 27
+ },
+ {
+  "type": "h3",
+  "text": "Usuarios y roles",
+  "page": 7
+ },
+ {
+  "type": "table",
+  "head": [
+   "Rol",
+   "Qué hace en el sistema",
+   "Medio de acceso"
+  ],
+  "rows": [
+   [
+    {
+     "t": "Usuario individual o corporativo",
+     "b": true
+    },
+    {
+     "t": "Ve solo unidades aptas, inicia y cierra el viaje, califica y reclama",
+     "b": false
+    },
+    {
+     "t": "App móvil",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Supervisor del centro de monitoreo",
+     "b": true
+    },
+    {
+     "t": "Gestiona excepciones sobre el tablero predictivo y escala según el procedimiento definido",
+     "b": false
+    },
+    {
+     "t": "Consola web",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Chofer de cuadrilla",
+     "b": true
+    },
+    {
+     "t": "Recibe la hoja de ruta, confirma retiros con su motivo, cargas y puestas en zona",
+     "b": false
+    },
+    {
+     "t": "App de cuadrillas",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Técnico de mantenimiento y recarga",
+     "b": true
+    },
+    {
+     "t": "Recibe unidades clasificadas, registra recargas y reparaciones, habilita unidades",
+     "b": false
+    },
+    {
+     "t": "Tableta en el depósito",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Agente de Customer Success",
+     "b": true
+    },
+    {
+     "t": "Atiende reclamos con el estado real del vehículo",
+     "b": false
+    },
+    {
+     "t": "Herramienta de reclamos",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Ingeniero de Procesos",
+     "b": true
+    },
+    {
+     "t": "Lidera el proyecto, parametriza reglas y stock mínimo, revisa los indicadores cada quince días",
+     "b": false
+    },
+    {
+     "t": "Tableros y consola de parámetros",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Jefe de Operaciones y Logística",
+     "b": true
+    },
+    {
+     "t": "Dimensiona cuadrillas, turnos y utilitarios por franja horaria",
+     "b": false
+    },
+    {
+     "t": "Tableros",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Gestión de Sostenibilidad y Gestión Regulatoria",
+     "b": true
+    },
+    {
+     "t": "Definen y acuerdan el método de cálculo de la huella y validan lo que se envía",
+     "b": false
+    },
+    {
+     "t": "Tableros",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Innovación y Tecnología",
+     "b": true
+    },
+    {
+     "t": "Define las variables del modelo predictivo y valida periódicamente su precisión",
+     "b": false
+    },
+    {
+     "t": "Consola del motor predictivo",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Dirección General y Finanzas",
+     "b": true
+    },
+    {
+     "t": "Siguen los objetivos y el costo logístico",
+     "b": false
+    },
+    {
+     "t": "Tableros",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Tecnología e IT",
+     "b": true
+    },
+    {
+     "t": "Administra integraciones, usuarios, permisos y seguridad",
+     "b": false
+    },
+    {
+     "t": "Consola de administración",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Municipio",
+     "b": true
+    },
+    {
+     "t": "Recibe los indicadores acordados; aporta zonas habilitadas y denuncias",
+     "b": false
+    },
+    {
+     "t": "Canal de datos",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Vecino",
+     "b": true
+    },
+    {
+     "t": "Reporta una obstrucción con ubicación",
+     "b": false
+    },
+    {
+     "t": "QR en la unidad",
+     "b": false
+    }
+   ]
+  ],
+  "widths": [
+   136.4999943125,
+   227.24999053124995,
+   107.24999553125002
+  ],
+  "page": 7
+ },
+ {
+  "type": "h3",
+  "text": "Conectividad",
+  "page": 8
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Unidades. Cada scooter y bicicleta transmite su telemetría de forma periódica, como ya lo hace hoy para el mapa en tiempo real.",
+  "page": 8,
+  "bold": 9
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Cuadrillas y utilitarios. Los choferes usan la app en celulares con datos móviles; cada utilitario lleva un GPS con servicio de rastreo, que el SIOFS consume por integración.",
+  "page": 8,
+  "bold": 25
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Depósitos y hubs. Los 3 depósitos necesitan internet y WiFi para las tabletas del taller; los hubs requieren alimentación eléctrica para los cargadores.",
+  "page": 8,
+  "bold": 17
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Entre sistemas. La telemetría, la app del usuario, la pasarela de pagos, la herramienta de reclamos y el rastreo vehicular se integran con el SIOFS por API, sobre conexiones cifradas.",
+  "page": 8,
+  "bold": 15
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Fuentes externas. El motor predictivo consume el pronóstico del clima y la agenda de eventos de la ciudad.",
+  "page": 8,
+  "bold": 17
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Municipio. Un canal de datos de ida y vuelta: salen los indicadores y entran el mapa de zonas habilitadas y las denuncias vecinales georreferenciadas.",
+  "page": 8,
+  "bold": 10
+ },
+ {
+  "type": "h3",
+  "text": "Seguridad y datos personales",
+  "page": 8
+ },
+ {
+  "type": "p",
+  "text": "La geolocalización de los viajes es un dato personal alcanzado por la Ley 25.326. El sistema limita el acceso por rol, cifra los datos en tránsito y en reposo, y registra quién consulta qué. Al municipio se le envían indicadores agregados por zona y por vehículo, sin datos que identifiquen a los usuarios.",
+  "page": 8
+ },
+ {
+  "type": "h3",
+  "text": "Impacto en el proceso",
+  "page": 8
+ },
+ {
+  "type": "table",
+  "head": [
+   "Actividad",
+   "Hoy",
+   "Con la mejora"
+  ],
+  "rows": [
+   [
+    {
+     "t": "Decidir la redistribución",
+     "b": true
+    },
+    {
+     "t": "El supervisor lee un reporte cada 4 horas y estima de forma empírica",
+     "b": false
+    },
+    {
+     "t": "El sistema propone prioridades; el supervisor gestiona excepciones",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Asignar rutas",
+     "b": true
+    },
+    {
+     "t": "Llamadas, radio y WhatsApp",
+     "b": false
+    },
+    {
+     "t": "Hoja de ruta en la app de cuadrillas",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Ofrecer unidades al usuario",
+     "b": true
+    },
+    {
+     "t": "Aparecen unidades descargadas o con fallas",
+     "b": false
+    },
+    {
+     "t": "Solo se muestran unidades aptas",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Ingresar unidades al depósito",
+     "b": true
+    },
+    {
+     "t": "Llegan mezcladas, sin diagnóstico",
+     "b": false
+    },
+    {
+     "t": "Llegan clasificadas y con prioridad",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Registrar recargas y reparaciones",
+     "b": true
+    },
+    {
+     "t": "Cuaderno y Excel al final del día",
+     "b": false
+    },
+    {
+     "t": "Registro digital en el momento, que actualiza la app",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Cerrar el viaje",
+     "b": true
+    },
+    {
+     "t": "Sin control efectivo del estacionamiento",
+     "b": false
+    },
+    {
+     "t": "Validación de zona permitida",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Atender reclamos",
+     "b": true
+    },
+    {
+     "t": "Respuestas automáticas sin datos del vehículo",
+     "b": false
+    },
+    {
+     "t": "Respuesta con el estado real de la unidad",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Informar al municipio",
+     "b": true
+    },
+    {
+     "t": "Planilla estimada a mano",
+     "b": false
+    },
+    {
+     "t": "Indicadores calculados sobre registros fechados",
+     "b": false
+    }
+   ]
+  ],
+  "widths": [
+   110.24999540624998,
+   185.24999228124997,
+   175.49999268750003
+  ],
+  "page": 8
+ },
+ {
+  "type": "h3",
+  "text": "Justificación",
+  "page": 9
+ },
+ {
+  "type": "p",
+  "text": "Cada componente responde a una causa identificada en el análisis y a un objetivo de la dirección:",
+  "page": 9
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Viajes no concretados. El bloqueo automático y la sincronización con el taller eliminan la causa directa: unidades no aptas ofrecidas como disponibles.",
+  "page": 9,
+  "bold": 22
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Disponibilidad en zonas críticas. La predicción y la priorización permiten llegar antes del pico; hoy la cuadrilla llega cuando la necesidad ya pasó.",
+  "page": 9,
+  "bold": 33
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Costo logístico. Las rutas optimizadas reducen los kilómetros en vacío, que son el origen del gasto.",
+  "page": 9,
+  "bold": 16
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Licencia municipal. Menos kilómetros implican menos emisiones, y el indicador se respalda con datos verificables; la validación de zona y el retiro temprano reducen las obstrucciones.",
+  "page": 9,
+  "bold": 19
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Satisfacción y retención. Mejoran como consecuencia de los puntos anteriores y de una atención que resuelve.",
+  "page": 9,
+  "bold": 25
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Competencia. El competidor internacional ofrece disponibilidad predictiva; el SIOFS pone a E-MOVE en el mismo nivel usando datos que ya genera.",
+  "page": 9,
+  "bold": 12
+ },
+ {
+  "type": "p",
+  "text": "La tecnología no alcanza por sí sola. La disponibilidad del 85 % exige además cuadrillas y vehículos asignados a las zonas críticas en horario pico y un taller que devuelva rápido las unidades a la calle.",
+  "page": 9
+ },
+ {
+  "type": "h3",
+  "text": "Estrategia de implementación",
+  "page": 9
+ },
+ {
+  "type": "p",
+  "text": "El SIOFS se construye como desarrollo a medida tercerizado, y el motor predictivo se contrata como servicio a un proveedor externo de IoT e IA. Con 7 personas en Tecnología e IT y una licencia que vence en 8 meses, un desarrollo interno completo no llega a tiempo. La decisión aprovecha la oportunidad O5 del CAME: incorporar analítica predictiva sin desarrollarla desde cero.",
+  "page": 9
+ },
+ {
+  "type": "p",
+  "text": "El equipo interno de IT conduce las integraciones y el canal de datos; Innovación y Tecnología valida el modelo predictivo. La tecnología entra en servicio según las fases del plan de mejora:",
+  "page": 9
+ },
+ {
+  "type": "table",
+  "head": [
+   "Fase",
+   "Meses",
+   "Tecnología que se incorpora"
+  ],
+  "rows": [
+   [
+    {
+     "t": "0. Preparación y línea de base",
+     "b": true
+    },
+    {
+     "t": "1",
+     "b": false
+    },
+    {
+     "t": "Contratación del proveedor predictivo y licencias en la nube; medición de la línea de base",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "1. Diseño e integración del SIOFS",
+     "b": true
+    },
+    {
+     "t": "2 a 3",
+     "b": false
+    },
+    {
+     "t": "Modelo de datos único, integraciones por API, bloqueo automático, triage, motor predictivo, ruteo y app de cuadrillas, atención integrada, tableros y canal municipal",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "2. Piloto",
+     "b": true
+    },
+    {
+     "t": "4",
+     "b": false
+    },
+    {
+     "t": "1 depósito y 2 zonas críticas, 2 hubs, primer utilitario eléctrico y GPS en utilitarios; decisión de avanzar o no",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "3. Despliegue total",
+     "b": true
+    },
+    {
+     "t": "5 a 6",
+     "b": false
+    },
+    {
+     "t": "SIOFS en los 3 depósitos y toda la flota, geocercas, canal vecinal con QR, saturación preventiva; baja del cuaderno, la planilla y el reporte cada 4 horas",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "4. Consolidación ambiental y regulatoria",
+     "b": true
+    },
+    {
+     "t": "6 a 8",
+     "b": false
+    },
+    {
+     "t": "Resto de los hubs y primera tanda de utilitarios eléctricos; expediente de renovación con evidencia auditable",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "5. Evaluación y estandarización",
+     "b": true
+    },
+    {
+     "t": "9 a 12",
+     "b": false
+    },
+    {
+     "t": "Monitoreo quincenal de indicadores y recalibración de parámetros",
+     "b": false
+    }
+   ]
+  ],
+  "widths": [
+   116.999995125,
+   38.99999837499999,
+   314.999986875
+  ],
+  "page": 9
+ },
+ {
+  "type": "h2",
+  "text": "4.1.2 Definición de la infraestructura de IT",
+  "page": 11
+ },
+ {
+  "type": "figure",
+  "page": 11
+ },
+ {
+  "type": "cap",
+  "text": "Figura 1. Esquema de IT de soporte a la mejora. Arriba, la captura del dato en campo; en el centro, la plataforma SIOFS",
+  "page": 11
+ },
+ {
+  "type": "figure",
+  "page": 11
+ },
+ {
+  "type": "p",
+  "text": "La infraestructura se organiza en tres niveles: la captura del dato en campo, la plataforma que lo integra y procesa, y los usuarios que lo consumen para decidir. Los datos suben desde la flota, las apps, los utilitarios y el taller hacia la plataforma; las rutas, las prioridades y el estado de cada unidad bajan hacia las apps. Los cuatro destinatarios de abajo consultan la misma base, por lo que todos ven la misma cifra.",
+  "page": 12
+ },
+ {
+  "type": "table",
+  "head": [
+   "Nivel",
+   "Componente",
+   "Detalle"
+  ],
+  "rows": [
+   [
+    {
+     "t": "Captura",
+     "b": true
+    },
+    {
+     "t": "Dispositivos IoT en las unidades",
+     "b": false
+    },
+    {
+     "t": "Ya instalados en los 1.200 scooters y 350 bicicletas; se amplía la telemetría",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Captura",
+     "b": true
+    },
+    {
+     "t": "Celulares de las cuadrillas",
+     "b": false
+    },
+    {
+     "t": "Se compran; llevan la app de cuadrillas con datos móviles",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Captura",
+     "b": true
+    },
+    {
+     "t": "GPS de los utilitarios",
+     "b": false
+    },
+    {
+     "t": "Se compran, con abono a un servicio de rastreo vehicular",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Captura",
+     "b": true
+    },
+    {
+     "t": "Tabletas de depósito",
+     "b": false
+    },
+    {
+     "t": "Se compran para los 3 depósitos; llevan la terminal de registro y triage",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Captura",
+     "b": true
+    },
+    {
+     "t": "App del usuario",
+     "b": false
+    },
+    {
+     "t": "La actual, modificada",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Captura",
+     "b": true
+    },
+    {
+     "t": "Adhesivos con QR",
+     "b": false
+    },
+    {
+     "t": "Uno por cada una de las 1.550 unidades, para el canal vecinal",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Conectividad",
+     "b": true
+    },
+    {
+     "t": "Red celular, WiFi e internet en depósitos",
+     "b": false
+    },
+    {
+     "t": "Enlace con respaldo en los depósitos para no detener el registro del taller",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Plataforma",
+     "b": true
+    },
+    {
+     "t": "SIOFS en la nube",
+     "b": false
+    },
+    {
+     "t": "Plataforma de integración (puerta de enlace de API y bus de eventos), modelo único de estados, reglas, ruteo y geocercas",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Plataforma",
+     "b": true
+    },
+    {
+     "t": "Motor predictivo",
+     "b": false
+    },
+    {
+     "t": "Servicio del proveedor externo, integrado al SIOFS",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Plataforma",
+     "b": true
+    },
+    {
+     "t": "Base operativa y almacén histórico",
+     "b": false
+    },
+    {
+     "t": "La primera sostiene la operación en tiempo real; el segundo guarda los registros para indicadores y auditoría",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Plataforma",
+     "b": true
+    },
+    {
+     "t": "Integraciones",
+     "b": false
+    },
+    {
+     "t": "Telemetría IoT, app del usuario, pasarela de pagos, herramienta de reclamos, rastreo vehicular, sistema contable, clima y agenda urbana",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Seguridad",
+     "b": true
+    },
+    {
+     "t": "Control de acceso, cifrado y copias de respaldo",
+     "b": false
+    },
+    {
+     "t": "Controles sobre los datos de geolocalización exigidos por la Ley 25.326",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Uso",
+     "b": true
+    },
+    {
+     "t": "Consolas y tableros",
+     "b": false
+    },
+    {
+     "t": "Centro de monitoreo, atención al usuario, dirección, sostenibilidad e ingeniería de procesos",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Uso",
+     "b": true
+    },
+    {
+     "t": "Canal de datos con el municipio",
+     "b": false
+    },
+    {
+     "t": "Envío automático de indicadores; recepción de zonas habilitadas y denuncias",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Infraestructura física",
+     "b": true
+    },
+    {
+     "t": "Hubs y utilitarios eléctricos",
+     "b": false
+    },
+    {
+     "t": "Cargadores, anclajes, señalización y obra eléctrica en cada hub; utilitarios eléctricos por tandas",
+     "b": false
+    }
+   ]
+  ],
+  "widths": [
+   81.74999659374998,
+   120.74999496874997,
+   268.4999888125
+  ],
+  "page": 12
+ },
+ {
+  "type": "p",
+  "text": "Se elige la nube porque E-MOVE ya opera su app y su geolocalización como servicios digitales, no tiene un centro de datos propio que el caso mencione y necesita capacidad que acompañe un crecimiento del 60 % anual. La sede central conserva el centro de monitoreo, que pasa a trabajar sobre la consola del SIOFS.",
+  "page": 12
+ },
+ {
+  "type": "h1",
+  "text": "5. Herramientas de análisis de información para la toma de decisiones",
+  "page": 13
+ },
+ {
+  "type": "p",
+  "text": "El SIOFS convierte los registros de cada viaje, traslado, recarga, reparación y reclamo en indicadores que se consultan en tableros y se envían en reportes. Hoy la dirección decide con datos de 4 horas de atraso y planillas armadas a mano; con la mejora decide con datos del momento y trazables hasta el registro de origen.",
+  "page": 13
+ },
+ {
+  "type": "h2",
+  "text": "5.1 Información disponible para decidir",
+  "page": 13
+ },
+ {
+  "type": "h3",
+  "text": "Fuentes de datos",
+  "page": 13
+ },
+ {
+  "type": "table",
+  "head": [
+   "Fuente",
+   "Registro primario que aporta"
+  ],
+  "rows": [
+   [
+    {
+     "t": "Telemetría IoT",
+     "b": true
+    },
+    {
+     "t": "Lectura periódica de posición GPS y nivel de batería de cada unidad; horas sin movimiento",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "App del usuario",
+     "b": true
+    },
+    {
+     "t": "Escaneo del QR y su resultado (viaje iniciado o cancelado, con motivo), cierre del viaje y calificación",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Pasarela de pagos",
+     "b": true
+    },
+    {
+     "t": "Viaje finalizado y cobrado",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "App de cuadrillas",
+     "b": true
+    },
+    {
+     "t": "Retiro con motivo, carga y descarga en cada parada, puesta en zona",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "GPS de los utilitarios",
+     "b": true
+    },
+    {
+     "t": "Origen, destino y kilómetros reales de cada recorrido",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Terminal de depósito",
+     "b": true
+    },
+    {
+     "t": "Clasificación al ingreso, recargas, reparaciones y habilitación de la unidad",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Motor predictivo",
+     "b": true
+    },
+    {
+     "t": "Aviso de faltante por zona y franja, con hora de emisión",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Herramienta de reclamos",
+     "b": true
+    },
+    {
+     "t": "Apertura y cierre de cada caso, con tipo, zona y telemetría asociada",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Sistema contable",
+     "b": true
+    },
+    {
+     "t": "Gastos imputados al centro de costo de redistribución",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Canal municipal y canal vecinal",
+     "b": true
+    },
+    {
+     "t": "Denuncias georreferenciadas y mapa de zonas habilitadas",
+     "b": false
+    }
+   ]
+  ],
+  "widths": [
+   127.49999468749999,
+   343.4999856875
+  ],
+  "page": 13
+ },
+ {
+  "type": "h3",
+  "text": "Indicadores",
+  "page": 14
+ },
+ {
+  "type": "p",
+  "text": "Los indicadores son los de la matriz de resultados de la mejora: uno de resultado por objetivo y uno o más de proceso que explican su comportamiento.",
+  "page": 14
+ },
+ {
+  "type": "table",
+  "head": [
+   "Objetivo",
+   "Indicador",
+   "Tipo",
+   "Fórmula",
+   "Meta"
+  ],
+  "rows": [
+   [
+    {
+     "t": "O1 Disponibilidad",
+     "b": true
+    },
+    {
+     "t": "DZC Disponibilidad en zonas críticas",
+     "b": false
+    },
+    {
+     "t": "Resultado",
+     "b": false
+    },
+    {
+     "t": "Unidades disponibles en la zona / unidades requeridas en la franja × 100",
+     "b": false
+    },
+    {
+     "t": "85 % o más en cada zona crítica, en 8 meses (hoy menos del 60 %)",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O1",
+     "b": true
+    },
+    {
+     "t": "TFA Tasa de faltantes anticipados",
+     "b": false
+    },
+    {
+     "t": "Proceso",
+     "b": false
+    },
+    {
+     "t": "Faltantes avisados antes de ocurrir / faltantes ocurridos × 100",
+     "b": false
+    },
+    {
+     "t": "Seguimiento mensual",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O1",
+     "b": true
+    },
+    {
+     "t": "TVC Tiempo medio de vuelta a la calle",
+     "b": false
+    },
+    {
+     "t": "Proceso",
+     "b": false
+    },
+    {
+     "t": "Suma de (hora de puesta en zona − hora de retiro) / unidades retiradas",
+     "b": false
+    },
+    {
+     "t": "Seguimiento por categoría",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O2 Calidad del servicio",
+     "b": true
+    },
+    {
+     "t": "TVNC Tasa de viajes no concretados",
+     "b": false
+    },
+    {
+     "t": "Resultado",
+     "b": false
+    },
+    {
+     "t": "Viajes cancelados por unidad ausente, batería o falla / intentos de inicio × 100",
+     "b": false
+    },
+    {
+     "t": "Menos del 2 %, en 6 meses (hoy 22 %)",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O2",
+     "b": true
+    },
+    {
+     "t": "TBU Tiempo medio de bloqueo de unidades no aptas",
+     "b": false
+    },
+    {
+     "t": "Proceso",
+     "b": false
+    },
+    {
+     "t": "Suma de (hora de bloqueo − hora de detección) / unidades bloqueadas",
+     "b": false
+    },
+    {
+     "t": "Menos de 2 minutos",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O2",
+     "b": true
+    },
+    {
+     "t": "TUNA Tasa de unidades no aptas ofrecidas",
+     "b": false
+    },
+    {
+     "t": "Control",
+     "b": false
+    },
+    {
+     "t": "Unidades publicadas como disponibles que no cumplían el estándar / unidades publicadas × 100",
+     "b": false
+    },
+    {
+     "t": "0 %",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O3 Eficiencia",
+     "b": true
+    },
+    {
+     "t": "PCL Peso del costo logístico",
+     "b": false
+    },
+    {
+     "t": "Resultado",
+     "b": false
+    },
+    {
+     "t": "Costo de redistribución del mes / gasto operativo total × 100",
+     "b": false
+    },
+    {
+     "t": "Menos del 20 %, en 12 meses (hoy 35 %)",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O3",
+     "b": true
+    },
+    {
+     "t": "TKV Tasa de kilómetros en vacío",
+     "b": false
+    },
+    {
+     "t": "Proceso",
+     "b": false
+    },
+    {
+     "t": "Km sin orden de retiro ni unidades cargadas / km totales × 100",
+     "b": false
+    },
+    {
+     "t": "Seguimiento mensual",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O4 Satisfacción",
+     "b": true
+    },
+    {
+     "t": "CPA Calificación promedio de la app",
+     "b": false
+    },
+    {
+     "t": "Resultado",
+     "b": false
+    },
+    {
+     "t": "Suma de calificaciones del mes / calificaciones recibidas",
+     "b": false
+    },
+    {
+     "t": "Más de 4,5 sobre 5, en 8 meses (hoy 3,8)",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O4",
+     "b": true
+    },
+    {
+     "t": "TMRR Tiempo medio de resolución de reclamos",
+     "b": false
+    },
+    {
+     "t": "Proceso",
+     "b": false
+    },
+    {
+     "t": "Suma de (hora de cierre − hora de apertura) / reclamos cerrados",
+     "b": false
+    },
+    {
+     "t": "Seguimiento por tipo y zona",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O5 Fidelización",
+     "b": true
+    },
+    {
+     "t": "TRM Tasa de retención mensual",
+     "b": false
+    },
+    {
+     "t": "Resultado",
+     "b": false
+    },
+    {
+     "t": "Usuarios que viajaron en el mes y en el anterior / usuarios del mes anterior × 100",
+     "b": false
+    },
+    {
+     "t": "80 %, en 8 meses (hoy 67 %)",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O5",
+     "b": true
+    },
+    {
+     "t": "TRVF Tasa de regreso tras viaje fallido",
+     "b": false
+    },
+    {
+     "t": "Proceso",
+     "b": false
+    },
+    {
+     "t": "Usuarios con viaje no concretado que vuelven en 30 días / usuarios con viaje no concretado × 100",
+     "b": false
+    },
+    {
+     "t": "Seguimiento mensual",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O6 Sostenibilidad",
+     "b": true
+    },
+    {
+     "t": "HCV Huella de carbono logística por viaje",
+     "b": false
+    },
+    {
+     "t": "Resultado",
+     "b": false
+    },
+    {
+     "t": "Suma de (km de cada utilitario × factor de emisión) / viajes completados",
+     "b": false
+    },
+    {
+     "t": "25 % menos que la línea base, en 8 meses",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O6",
+     "b": true
+    },
+    {
+     "t": "TRDV Tasa de reportes con dato verificable",
+     "b": false
+    },
+    {
+     "t": "Proceso",
+     "b": false
+    },
+    {
+     "t": "Indicadores rastreables hasta el registro de origen / indicadores enviados × 100",
+     "b": false
+    },
+    {
+     "t": "100 %",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O7 Espacio público",
+     "b": true
+    },
+    {
+     "t": "VDO Variación de denuncias por obstrucción",
+     "b": false
+    },
+    {
+     "t": "Resultado",
+     "b": false
+    },
+    {
+     "t": "(Denuncias del mes − promedio de la línea base) / promedio de la línea base × 100",
+     "b": false
+    },
+    {
+     "t": "Reducción del 50 % o más, en 8 meses",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O7",
+     "b": true
+    },
+    {
+     "t": "TCZP Tasa de cierre en zona permitida",
+     "b": false
+    },
+    {
+     "t": "Proceso",
+     "b": false
+    },
+    {
+     "t": "Viajes finalizados en zona habilitada / viajes finalizados × 100",
+     "b": false
+    },
+    {
+     "t": "Seguimiento mensual",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "O7",
+     "b": true
+    },
+    {
+     "t": "TMRA Tiempo medio de retiro de unidades abandonadas",
+     "b": false
+    },
+    {
+     "t": "Proceso",
+     "b": false
+    },
+    {
+     "t": "Suma de (hora de retiro − hora de marca como inmovilizada) / unidades retiradas",
+     "b": false
+    },
+    {
+     "t": "Seguimiento en horas",
+     "b": false
+    }
+   ]
+  ],
+  "widths": [
+   61.49999743749999,
+   112.4999953125,
+   44.99999812499996,
+   144.74999396875,
+   107.24999553125002
+  ],
+  "page": 14
+ },
+ {
+  "type": "p",
+  "text": "Dos objetivos se miden contra una línea base que el caso no informa. La de la huella se calcula en el primer mes con el método acordado con el municipio; la de las denuncias es el promedio mensual del trimestre previo que informa el municipio. La huella por viaje usa el factor de emisión de cada utilitario según su motorización:",
+  "page": 15
+ },
+ {
+  "type": "formula",
+  "page": 15
+ },
+ {
+  "type": "p",
+  "text": "La disponibilidad en zonas críticas se calcula cada 15 minutos en las franjas pico. Una unidad cuenta como disponible si tiene 20 % de batería o más y no registra falla ni daño pendiente.",
+  "page": 15
+ },
+ {
+  "type": "h2",
+  "text": "5.2 Forma de presentación",
+  "page": 15
+ },
+ {
+  "type": "h3",
+  "text": "Tableros",
+  "page": 15
+ },
+ {
+  "type": "table",
+  "head": [
+   "Tablero",
+   "Usuario",
+   "Indicadores",
+   "Decisión que apoya",
+   "Actualización"
+  ],
+  "rows": [
+   [
+    {
+     "t": "Excepciones y operación en tiempo real",
+     "b": true
+    },
+    {
+     "t": "Supervisor de monitoreo",
+     "b": false
+    },
+    {
+     "t": "DZC por zona y franja, avisos de faltante, órdenes y cuadrillas en curso, unidades inmovilizadas",
+     "b": false
+    },
+    {
+     "t": "Dónde reforzar y qué excepciones atender o escalar",
+     "b": false
+    },
+    {
+     "t": "Continua; DZC cada 15 minutos en pico",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Taller y recarga",
+     "b": true
+    },
+    {
+     "t": "Técnicos y referente de depósito",
+     "b": false
+    },
+    {
+     "t": "TVC por categoría, TBU, TUNA, cola de unidades",
+     "b": false
+    },
+    {
+     "t": "Qué unidad atender primero y dónde falla el bloqueo",
+     "b": false
+    },
+    {
+     "t": "Continua",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Logística",
+     "b": true
+    },
+    {
+     "t": "Jefe de Operaciones e Ingeniero de Procesos",
+     "b": false
+    },
+    {
+     "t": "TKV, TFA, km por unidad movida, stock mínimo por zona",
+     "b": false
+    },
+    {
+     "t": "Dimensionar cuadrillas, turnos y utilitarios; recalibrar parámetros",
+     "b": false
+    },
+    {
+     "t": "Diaria, con revisión quincenal",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Experiencia del usuario",
+     "b": true
+    },
+    {
+     "t": "Customer Success y Comercial",
+     "b": false
+    },
+    {
+     "t": "TVNC por zona y motivo, CPA, TMRR, TRM, TRVF",
+     "b": false
+    },
+    {
+     "t": "Qué zonas o fallas deterioran la satisfacción",
+     "b": false
+    },
+    {
+     "t": "Diaria",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Sostenibilidad y cumplimiento",
+     "b": true
+    },
+    {
+     "t": "Sostenibilidad y Gestión Regulatoria",
+     "b": false
+    },
+    {
+     "t": "DZC en zonas críticas, HCV, TRDV, VDO, TCZP, TMRA",
+     "b": false
+    },
+    {
+     "t": "Si se cumplen las condiciones de la licencia y dónde corregir",
+     "b": false
+    },
+    {
+     "t": "Diaria",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Dirección",
+     "b": true
+    },
+    {
+     "t": "Dirección General y Finanzas",
+     "b": false
+    },
+    {
+     "t": "Los siete indicadores de resultado contra su meta y plazo; PCL por zona",
+     "b": false
+    },
+    {
+     "t": "Asignación de recursos, inversión en hubs y utilitarios, expansión",
+     "b": false
+    },
+    {
+     "t": "Diaria, con cierre mensual",
+     "b": false
+    }
+   ]
+  ],
+  "widths": [
+   85.49999643749999,
+   87.74999634375001,
+   118.49999506249995,
+   95.24999603125002,
+   83.99999650000001
+  ],
+  "page": 15
+ },
+ {
+  "type": "h3",
+  "text": "Reportes y alertas",
+  "page": 15
+ },
+ {
+  "type": "table",
+  "head": [
+   "Salida",
+   "Destinatario",
+   "Contenido",
+   "Frecuencia"
+  ],
+  "rows": [
+   [
+    {
+     "t": "Reporte de cumplimiento municipal",
+     "b": true
+    },
+    {
+     "t": "Municipio",
+     "b": false
+    },
+    {
+     "t": "Disponibilidad por zona crítica, huella por viaje y estado de unidades en vía pública, cada cifra vinculada a su registro de origen",
+     "b": false
+    },
+    {
+     "t": "Según el formato y la periodicidad acordados",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Expediente de renovación de la licencia",
+     "b": true
+    },
+    {
+     "t": "Municipio",
+     "b": false
+    },
+    {
+     "t": "Evidencia auditable de las tres exigencias",
+     "b": false
+    },
+    {
+     "t": "Mes 8",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Informe de auditoría del piloto",
+     "b": true
+    },
+    {
+     "t": "Dirección General",
+     "b": false
+    },
+    {
+     "t": "Resultados contra la línea de base, para decidir el despliegue total",
+     "b": false
+    },
+    {
+     "t": "Fin del mes 4",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Revisión de desempeño por zona",
+     "b": true
+    },
+    {
+     "t": "Ingeniero de Procesos y Operaciones",
+     "b": false
+    },
+    {
+     "t": "Indicadores por zona y ajuste de parámetros de saturación y turnos",
+     "b": false
+    },
+    {
+     "t": "Quincenal",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Reporte de costos logísticos",
+     "b": true
+    },
+    {
+     "t": "Dirección y Finanzas",
+     "b": false
+    },
+    {
+     "t": "PCL y gastos del centro de costo de redistribución",
+     "b": false
+    },
+    {
+     "t": "Mensual",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Publicación de transparencia",
+     "b": true
+    },
+    {
+     "t": "Usuarios y comunidad",
+     "b": false
+    },
+    {
+     "t": "CO2 evitado, kilómetros recorridos y disponibilidad real por zona, en la app y en redes",
+     "b": false
+    },
+    {
+     "t": "Periódica",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Alerta de faltante",
+     "b": true
+    },
+    {
+     "t": "Supervisor de monitoreo",
+     "b": false
+    },
+    {
+     "t": "Zona con disponibilidad prevista o real menor al 85 %",
+     "b": false
+    },
+    {
+     "t": "En el momento",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Alerta de unidad inmovilizada",
+     "b": true
+    },
+    {
+     "t": "Supervisor y cuadrilla",
+     "b": false
+    },
+    {
+     "t": "Unidad sin movimiento en vía pública o reportada por un vecino",
+     "b": false
+    },
+    {
+     "t": "En el momento",
+     "b": false
+    }
+   ]
+  ],
+  "widths": [
+   89.24999628124999,
+   88.4999963125,
+   196.49999181249999,
+   96.74999596875
+  ],
+  "page": 15
+ },
+ {
+  "type": "h3",
+  "text": "Herramienta de visualización",
+  "page": 16
+ },
+ {
+  "type": "p",
+  "text": "Los tableros se construyen sobre un almacén de datos que consolida las fuentes anteriores. Para la visualización se evaluaron tres alternativas de uso extendido:",
+  "page": 16
+ },
+ {
+  "type": "table",
+  "head": [
+   "Herramienta",
+   "A favor",
+   "En contra"
+  ],
+  "rows": [
+   [
+    {
+     "t": "Microsoft Power BI",
+     "b": true
+    },
+    {
+     "t": "Muy difundida, buena integración con planillas y bases de datos, permite compartir tableros con permisos por rol",
+     "b": false
+    },
+    {
+     "t": "Licencia por usuario",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Looker Studio (Google)",
+     "b": true
+    },
+    {
+     "t": "Uso gratuito en su versión básica, se comparte por enlace",
+     "b": false
+    },
+    {
+     "t": "Menos capacidad para modelos de datos complejos",
+     "b": false
+    }
+   ],
+   [
+    {
+     "t": "Metabase",
+     "b": true
+    },
+    {
+     "t": "Código abierto, se puede instalar en infraestructura propia",
+     "b": false
+    },
+    {
+     "t": "Requiere que IT la administre y mantenga",
+     "b": false
+    }
+   ]
+  ],
+  "widths": [
+   82.4999965625,
+   256.49998931249996,
+   131.9999945
+  ],
+  "page": 16
+ },
+ {
+  "type": "p",
+  "text": "Se propone Power BI para los tableros de gestión, por su control de acceso por rol y porque la organización ya trabaja con planillas Excel. El tablero de operación en tiempo real forma parte de la consola del SIOFS, porque necesita actualización continua.",
+  "page": 16
+ },
+ {
+  "type": "h2",
+  "text": "5.3 Aportes a la dirección",
+  "page": 17
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Seguimiento de los objetivos. La dirección ve cada objetivo contra su meta y su plazo, y puede corregir antes del vencimiento de la licencia.",
+  "page": 17,
+  "bold": 29
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Costo real por zona y por viaje. Finanzas deja de conocer solo el total y puede decidir dónde conviene reforzar cuadrillas o instalar puntos de recarga.",
+  "page": 17,
+  "bold": 32
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Evidencia ante el municipio. Cada cifra se respalda con registros fechados de un vehículo y un viaje concretos, lo que sostiene la negociación de la renovación.",
+  "page": 17,
+  "bold": 28
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Dimensionamiento de recursos. La demanda prevista por franja horaria permite definir turnos, cuadrillas y vehículos de reparto con datos.",
+  "page": 17,
+  "bold": 29
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Decisiones de expansión. El historial de demanda por zona muestra dónde hay demanda insatisfecha y dónde sobran unidades.",
+  "page": 17,
+  "bold": 24
+ },
+ {
+  "type": "li",
+  "list": "bul",
+  "text": "Respuesta a la competencia. La dirección puede mostrar disponibilidad predictiva con resultados medidos, frente a la promesa del competidor.",
+  "page": 17,
+  "bold": 27
+ },
+ {
+  "type": "h1",
+  "text": "6. Conclusión del trabajo",
+  "page": 18
+ },
+ {
+  "type": "p",
+  "text": "El problema de E-MOVE no es de flota ni de demanda, sino de información: tiene 1.550 unidades y una base de usuarios en crecimiento, pero decide tarde, a mano y con sistemas que no se comunican. El trabajo mostró que los cinco objetivos de la dirección dependen de un mismo proceso y, dentro de él, de las mismas pocas causas.",
+  "page": 18
+ },
+ {
+  "type": "p",
+  "text": "El recorrido por las etapas permitió llegar a esa conclusión de forma ordenada. La definición de la organización y el mapa de procesos ubicaron el servicio de movilidad urbana como proceso clave. El análisis de grupos de interés y el FODA mostraron que usuarios, municipio, vecinos, cuadrillas y técnicos sufren distintas consecuencias de un mismo origen. El CAME orientó la propuesta hacia corregir la fragmentación para afrontar el vencimiento de la licencia y la llegada del competidor.",
+  "page": 18
+ },
+ {
+  "type": "p",
+  "text": "La propuesta tecnológica aprovecha lo que la empresa ya tiene. La telemetría, la app y la pasarela de pagos existen; lo que falta es integrarlas con el taller, la logística y la atención, y agregar la capacidad de anticipar. Por eso el SIOFS se plantea como una plataforma que conecta y ordena, y no como un reemplazo de los sistemas actuales.",
+  "page": 18
+ },
+ {
+  "type": "p",
+  "text": "El SIOFS no actúa solo. La electrificación con hubs y ruteo dinámico ataca el contrasentido ambiental de mover scooters eléctricos con camionetas a diésel, y la saturación preventiva con el canal vecinal sostiene la disponibilidad y la convivencia en el espacio público. Las tres propuestas comparten los mismos datos, y esa es la razón para integrarlos primero.",
+  "page": 18
+ },
+ {
+  "type": "p",
+  "text": "La mejora también cambia la forma de trabajar de las personas. El supervisor deja de calcular rutas y pasa a gestionar excepciones, las cuadrillas reciben recorridos planificados, y los técnicos registran su trabajo en el momento. Sin capacitación y sin el dimensionamiento de turnos y cuadrillas, el sistema ordena la decisión pero no garantiza el resultado.",
+  "page": 18
+ },
+ {
+  "type": "p",
+  "text": "El principal riesgo es el plazo. El plan concentra la integración del SIOFS en los meses 2 y 3, prueba la solución en un piloto en el mes 4 y recién entonces decide el despliegue total. Ese orden permite llegar al mes 6 con los viajes no concretados por debajo del 2 % y al mes 8 con el expediente de renovación respaldado por evidencia auditable. El costo logístico, que depende también de los hubs y de los utilitarios eléctricos, se evalúa al mes 12.",
+  "page": 18
+ },
+ {
+  "type": "p",
+  "text": "Por último, la información que genera el sistema tiene valor propio. Le permite a E-MOVE demostrar ante el municipio lo que hoy solo puede estimar, sostener con evidencia su propuesta de movilidad sustentable y decidir su expansión con datos. Eso la acerca a la visión que se fijó para 2028: ser la plataforma local más confiable, con una contribución verificable a la reducción de la huella de carbono.",
+  "page": 18
+ },
+ {
+  "type": "p",
+  "text": "Como equipo, el trabajo nos mostró que mejorar un proceso empieza por entender a quién sirve y qué objetivo sostiene, y que la tecnología se elige al final, como respuesta a ese análisis.",
+  "page": 18
+ }
+]
