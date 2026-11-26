@@ -65,8 +65,24 @@ function li(runs, kind, inst) {
 const caption = runs => new Paragraph({ spacing: { before: 100, after: 240, line: 276 },
   children: runs.map(([t, b]) => r(t, { size: 18, b, color: b ? INK : '4B5563' })) });
 
+function jpegSize(b) {
+  let i = 2;
+  while (i < b.length) { if (b[i] !== 0xFF) { i++; continue; } const m = b[i + 1]; const len = b.readUInt16BE(i + 2);
+    if (m >= 0xC0 && m <= 0xCF && ![0xC4, 0xC8, 0xCC].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    i += 2 + len; }
+  return [4, 3];
+}
 // marcador de imagen
 function imgBox(n, label, where, hcm, orient) {
+  for (const ext of ['png', 'jpg']) {
+    const f = `img/fig${n}.${ext}`;
+    if (!fs.existsSync(f)) continue;
+    const buf = fs.readFileSync(f);
+    const dims = ext === 'png' ? [buf.readUInt32BE(16), buf.readUInt32BE(20)] : jpegSize(buf);
+    let w = Math.round(CW[orient] / 1440 * 96), h = Math.round(w * dims[1] / dims[0]);
+    const maxH = Math.round(hcm * 1.6 / 2.54 * 96); if (h > maxH) { h = maxH; w = Math.round(h * dims[0] / dims[1]); }
+    return new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 60, after: 0 }, children: [new ImageRun({ type: ext === 'jpg' ? 'jpg' : 'png', data: buf, transformation: { width: w, height: h } })] });
+  }
   const w = CW[orient];
   const dash = { style: BorderStyle.DASHED, size: 8, color: BLUE };
   return new Table({ width: { size: w, type: WidthType.DXA }, columnWidths: [w],

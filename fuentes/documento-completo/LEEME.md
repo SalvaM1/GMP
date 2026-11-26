@@ -35,7 +35,11 @@ node build.js salida.docx                     # 2.ª pasada con el índice
 - La imagen de referencia «Mapa de tendencias».
 - La fila de íconos del SIPOC.
 
-## Imágenes que hay que pegar en los recuadros
+## Imágenes
+
+`build.js` usa `img/fig1`, `img/fig2` e `img/fig3` (.png o .jpg) si existen; si no, deja el recuadro para pegarlas. Ya está cargada `img/fig1.jpg` (Mapa de Procesos).
+
+Recuadros:
 
 1. Mapa de Procesos (Etapa 1).
 2. BPMN corregido (Etapa 2).
